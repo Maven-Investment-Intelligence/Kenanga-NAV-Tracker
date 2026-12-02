@@ -38,6 +38,7 @@ p{line-height:1.6}
 .pill{display:inline-block;background:var(--pale);color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px}
 .green{color:var(--green)!important}
 .red{color:var(--red)!important}
+.neutral{color:var(--muted)!important}
 .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
 label{font-size:12px;font-weight:600;color:#555;display:block}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;font-size:14px;margin:7px 0 16px;color:var(--ink);font-family:inherit}
@@ -338,15 +339,15 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <h3>04 · Investment Calculation</h3>
    <div class="resultgrid">
     <div class="result"><small>Portfolio Value Before Top-Up</small><strong id="beforeValue">RM0.00</strong></div>
-    <div class="result"><small>Existing Unrealised Gain / Loss</small><strong id="beforeGain">RM0.00</strong></div>
-    <div class="result"><small>Portfolio Return Before Top-Up</small><strong id="beforeReturnPct">0.00%</strong></div>
+    <div class="result"><small>Existing Unrealised Gain / Loss</small><strong id="beforeGain" class="neutral">RM0.00</strong></div>
+    <div class="result"><small>Portfolio Return Before Top-Up</small><strong id="beforeReturnPct" class="neutral">0.00%</strong></div>
     <div class="result"><small>Additional Units Purchased</small><strong id="addedUnits">0.0000</strong></div>
     <div class="result"><small>Total Units After Top-Up</small><strong id="totalUnits">0.0000</strong></div>
     <div class="result"><small>Total Invested Cost</small><strong id="totalCost">RM0.00</strong></div>
     <div class="result"><small>New Average Cost NAV</small><strong id="newAverage">0.0000</strong></div>
     <div class="result"><small>Portfolio Value After Top-Up</small><strong id="afterValue">RM0.00</strong></div>
-    <div class="result"><small>Unrealised Gain / Loss After Top-Up</small><strong id="gainLoss">RM0.00</strong></div>
-    <div class="result"><small>Portfolio Return After Top-Up</small><strong id="returnPct">0.00%</strong></div>
+    <div class="result"><small>Unrealised Gain / Loss After Top-Up</small><strong id="gainLoss" class="neutral">RM0.00</strong></div>
+    <div class="result"><small>Portfolio Return After Top-Up</small><strong id="returnPct" class="neutral">0.00%</strong></div>
    </div>
    <p class="notice" id="calcNote">Select a fund and enter your investment details to begin.</p>
   </div>
@@ -381,7 +382,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   </div>
   <div class="tablewrap">
    <table>
-    <thead><tr><th>Fund</th><th>Latest NAV (RM)</th><th>Last update</th><th>Records</th></tr></thead>
+    <thead><tr><th>Fund</th><th>Latest NAV (RM)</th><th>Change vs Previous</th><th>Last update</th><th>Records</th></tr></thead>
     <tbody id="navDatabase"></tbody>
    </table>
   </div>
@@ -613,6 +614,22 @@ function money(value){
  });
 }
 
+function toneClass(value){
+ if(value>0) return "green";
+ if(value<0) return "red";
+ return "neutral";
+}
+
+function formatPercent(value){
+ const number=Number(value);
+ return (number>0?"+":"")+number.toFixed(2)+"%";
+}
+
+function setTone(id,value){
+ const el=document.getElementById(id);
+ el.className=toneClass(value);
+}
+
 function formatUpdateTime(value){
  if(!value) return "Update time unavailable";
  const d=new Date(value);
@@ -676,10 +693,13 @@ function renderFunds(){
   let change=null;
   let color="#858b95";
   let changeText="No previous NAV";
+  let changeClass="neutral";
+
   if(latest&&previous){
    change=(Number(latest.nav)/Number(previous.nav)-1)*100;
-   color=change>=0?"#16845b":"#d95353";
-   changeText=(change>=0?"+":"")+change.toFixed(2)+"% vs previous NAV";
+   color=change>0?"#16845b":change<0?"#d95353":"#858b95";
+   changeClass=toneClass(change);
+   changeText=formatPercent(change)+" vs previous NAV";
   }
 
   const div=document.createElement("div");
@@ -687,10 +707,10 @@ function renderFunds(){
   div.innerHTML=
    '<span class="pill">'+f.group+'</span>'+
    '<h3>'+f.name+'</h3>'+
-   '<div class="price">'+(latest?Number(latest.nav).toFixed(4):"—")+'</div>'+
+   '<div class="price '+(change===null?"neutral":changeClass)+'">'+(latest?Number(latest.nav).toFixed(4):"—")+'</div>'+
    '<span class="muted">'+(latest?"NAV date: "+latest.date:"NAV not available")+'</span>'+
    sparkline(records,color)+
-   '<div class="fundchange" style="color:'+color+'">'+changeText+'</div>'+
+   '<div class="fundchange '+changeClass+'">'+changeText+'</div>'+
    '<p class="notice">'+count+' historical record(s) · '+(latest?latest.recordSource:"No data")+'</p>';
   grid.appendChild(div);
  });
@@ -748,11 +768,23 @@ function renderNavDatabase(){
 
  funds.forEach(f=>{
   const records=getRecords(f.id);
-  const latest=latestRecord(f.id);
+  const latest=records.length?records[records.length-1]:null;
+  const previous=records.length>1?records[records.length-2]:null;
+
+  let changeText="—";
+  let changeClass="neutral";
+
+  if(latest&&previous){
+   const change=(Number(latest.nav)/Number(previous.nav)-1)*100;
+   changeText=formatPercent(change);
+   changeClass=toneClass(change);
+  }
+
   const row=document.createElement("tr");
   row.innerHTML=
    '<td>'+f.name+'</td>'+
    '<td>'+(latest?Number(latest.nav).toFixed(4):"—")+'</td>'+
+   '<td class="'+changeClass+'">'+changeText+'</td>'+
    '<td>'+(latest?latest.date:"Not updated")+'</td>'+
    '<td>'+records.length+'</td>';
   body.appendChild(row);
@@ -772,11 +804,11 @@ function renderHistory(){
 
  records.forEach((r,i)=>{
   let change="—";
-  let cls="";
+  let cls="neutral";
   if(i>0){
    const pct=(Number(r.nav)/Number(records[i-1].nav)-1)*100;
-   change=(pct>=0?"+":"")+pct.toFixed(2)+"%";
-   cls=pct>=0?"green":"red";
+   change=formatPercent(pct);
+   cls=toneClass(pct);
   }
   const tr=document.createElement("tr");
   tr.innerHTML='<td>'+r.date+'</td><td>'+Number(r.nav).toFixed(4)+'</td><td class="'+cls+'">'+change+'</td>';
@@ -784,24 +816,61 @@ function renderHistory(){
  });
 }
 
+function clearCalculationResults(note){
+ const defaults={
+  beforeValue:"RM0.00",
+  beforeGain:"RM0.00",
+  beforeReturnPct:"0.00%",
+  addedUnits:"0.0000",
+  totalUnits:"0.0000",
+  totalCost:"RM0.00",
+  newAverage:"0.0000",
+  afterValue:"RM0.00",
+  gainLoss:"RM0.00",
+  returnPct:"0.00%"
+ };
+
+ Object.entries(defaults).forEach(([id,value])=>{
+  const el=document.getElementById(id);
+  el.textContent=value;
+  el.className=(id==="beforeGain"||id==="beforeReturnPct"||id==="gainLoss"||id==="returnPct")?"neutral":"";
+ });
+
+ document.getElementById("calcNote").textContent=note;
+ lastCalculation=null;
+}
+
 function calculate(){
- const oldUnits=Number(document.getElementById("oldUnits").value);
- const oldCost=Number(document.getElementById("oldCost").value);
- const currentNav=Number(document.getElementById("currentNav").value);
+ const oldUnitsRaw=document.getElementById("oldUnits").value.trim();
+ const oldCostRaw=document.getElementById("oldCost").value.trim();
+ const currentNavRaw=document.getElementById("currentNav").value.trim();
  const currentValueRaw=document.getElementById("currentValue").value.trim();
- const currentValue=currentValueRaw===""&&oldUnits===0?0:Number(currentValueRaw);
- const topup=Number(document.getElementById("topup").value);
- let buyNav=Number(document.getElementById("buyNav").value);
+ const topupRaw=document.getElementById("topup").value.trim();
+ const buyNavRaw=document.getElementById("buyNav").value.trim();
 
- if(!document.getElementById("buyNav").value) buyNav=currentNav;
+ const oldUnits=oldUnitsRaw===""?NaN:Number(oldUnitsRaw);
+ const oldCost=oldCostRaw===""?(oldUnits===0?0:NaN):Number(oldCostRaw);
+ const currentNav=currentNavRaw===""?NaN:Number(currentNavRaw);
+ const currentValue=currentValueRaw===""?(oldUnits===0?0:NaN):Number(currentValueRaw);
+ const topup=topupRaw===""?0:Number(topupRaw);
+ const buyNav=buyNavRaw===""?currentNav:Number(buyNavRaw);
 
- const vals=[oldUnits,oldCost,currentNav,currentValue,topup,buyNav];
+ const valid=
+  Number.isFinite(oldUnits)&&oldUnits>=0&&
+  Number.isFinite(oldCost)&&
+  (oldUnits===0?oldCost>=0:oldCost>0)&&
+  Number.isFinite(currentNav)&&currentNav>0&&
+  Number.isFinite(currentValue)&&currentValue>=0&&
+  Number.isFinite(topup)&&topup>=0&&
+  Number.isFinite(buyNav)&&
+  (topup>0?buyNav>0:true)&&
+  (oldUnits>0||currentValue===0)&&
+  (oldUnits>0||topup>0);
 
- if(!vals.every(Number.isFinite)||oldUnits<0||oldCost<=0||
- currentNav<=0||currentValueRaw===""&&oldUnits>0||
- currentValue<0||topup<0||buyNav<=0){
-  document.getElementById("calcNote").textContent="Enter valid investment details, current investment value and a current NAV above zero to calculate.";
-  lastCalculation=null;
+ if(!valid){
+  clearCalculationResults(
+   "Please check your inputs. Existing units require a valid average cost and current portfolio value. For a new investor, enter 0 existing units and leave the existing value at zero. Current NAV must be above zero."
+  );
   return;
  }
 
@@ -809,50 +878,57 @@ function calculate(){
  const beforeValue=currentValue;
  const beforeGain=beforeValue-existingCost;
  const beforeReturnPct=existingCost>0?(beforeGain/existingCost)*100:0;
- const additionalUnits=topup/buyNav;
+
+ const additionalUnits=topup>0?topup/buyNav:0;
  const totalUnits=oldUnits+additionalUnits;
  const totalCost=existingCost+topup;
  const average=totalUnits>0?totalCost/totalUnits:0;
+
  const afterValue=currentValue+(additionalUnits*currentNav);
  const gain=afterValue-totalCost;
  const returnPct=totalCost>0?(gain/totalCost)*100:0;
 
  document.getElementById("beforeValue").textContent=money(beforeValue);
  setGain("beforeGain",beforeGain);
- const brp=document.getElementById("beforeReturnPct");
- brp.textContent=(beforeReturnPct>=0?"+":"")+beforeReturnPct.toFixed(2)+"%";
- brp.className=beforeReturnPct>=0?"green":"red";
 
- document.getElementById("addedUnits").textContent=additionalUnits.toFixed(4);
- document.getElementById("totalUnits").textContent=totalUnits.toFixed(4);
+ const brp=document.getElementById("beforeReturnPct");
+ brp.textContent=formatPercent(beforeReturnPct);
+ brp.className=toneClass(beforeReturnPct);
+
+ document.getElementById("addedUnits").textContent=additionalUnits.toLocaleString("en-MY",{minimumFractionDigits:4,maximumFractionDigits:4});
+ document.getElementById("totalUnits").textContent=totalUnits.toLocaleString("en-MY",{minimumFractionDigits:4,maximumFractionDigits:4});
  document.getElementById("totalCost").textContent=money(totalCost);
  document.getElementById("newAverage").textContent=average.toFixed(4);
  document.getElementById("afterValue").textContent=money(afterValue);
+
  setGain("gainLoss",gain);
 
  const rp=document.getElementById("returnPct");
- rp.textContent=(returnPct>=0?"+":"")+returnPct.toFixed(2)+"%";
- rp.className=returnPct>=0?"green":"red";
+ rp.textContent=formatPercent(returnPct);
+ rp.className=toneClass(returnPct);
 
  const fund=funds.find(f=>f.id===document.getElementById("dcaFund").value);
+
  lastCalculation={
   fund:fund?fund.name:"Selected fund",
   date:new Date().toLocaleDateString("en-MY"),
   oldUnits,oldCost,currentNav,currentValue,topup,buyNav,
-  beforeValue,beforeGain,beforeReturnPct,additionalUnits,totalUnits,totalCost,
+  beforeValue,beforeGain,beforeReturnPct,
+  additionalUnits,totalUnits,totalCost,
   average,afterValue,gain,returnPct
  };
 
  document.getElementById("calcNote").textContent=
- "Existing portfolio value is based on the current value entered. Additional units are valued at current NAV RM"+
- currentNav.toFixed(4)+". Purchase units use purchase NAV RM"+
- buyNav.toFixed(4)+". Total invested cost includes existing cost plus top-up. Excludes fees and charges.";
+  "Calculation updated. Existing portfolio value is based on the value entered. Additional units are valued at current NAV RM"+
+  currentNav.toFixed(4)+". Purchase units use purchase NAV RM"+
+  buyNav.toFixed(4)+". Total invested cost includes existing cost plus top-up. Excludes fees, charges and distributions.";
 }
 
 function setGain(id,value){
  const el=document.getElementById(id);
- el.textContent=(value>=0?"+":"-")+money(Math.abs(value));
- el.className=value>=0?"green":"red";
+ const number=Number(value);
+ el.textContent=number>0?"+"+money(number):number<0?"-"+money(Math.abs(number)):money(0);
+ el.className=toneClass(number);
 }
 
 function drawPerformanceChart(){
@@ -955,7 +1031,7 @@ function updateDataStatus(){
   note.textContent=count+"/10 funds · Some NAV data unavailable";
  }else if(count>0){
   status.textContent="MANUAL";
-  status.className="";
+  status.className="neutral";
   note.textContent=count+"/10 funds · GitHub data unavailable";
  }else{
   status.textContent="OFFLINE";
@@ -1028,59 +1104,159 @@ function copyWeekly(type){
  copyText(text);
 }
 
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
 function downloadRcaPDF(){
  calculate();
+
  if(!lastCalculation){
   alert("Please complete the calculation first.");
   return;
  }
 
  const d=lastCalculation;
- const rows=[
-  ["Fund",d.fund],
-  ["Calculation date",d.date],
-  ["Existing units",d.oldUnits.toLocaleString("en-MY",{maximumFractionDigits:4})],
-  ["Existing average cost NAV",d.oldCost.toFixed(4)],
-  ["Current investment value before top-up",money(d.currentValue)],
-  ["Current NAV",d.currentNav.toFixed(4)],
-  ["Additional investment",money(d.topup)],
-  ["Purchase NAV",d.buyNav.toFixed(4)],
-  ["Portfolio value before top-up",money(d.beforeValue)],
-  ["Unrealised gain / loss before top-up",money(d.beforeGain)],
-  ["Portfolio return before top-up",d.beforeReturnPct.toFixed(2)+"%"],
-  ["Additional units purchased",d.additionalUnits.toFixed(4)],
-  ["Total units after top-up",d.totalUnits.toFixed(4)],
-  ["Total invested cost",money(d.totalCost)],
-  ["New average cost NAV",d.average.toFixed(4)],
-  ["Portfolio value after top-up",money(d.afterValue)],
-  ["Unrealised gain / loss after top-up",money(d.gain)],
-  ["Portfolio return after top-up",d.returnPct.toFixed(2)+"%"]
- ];
-
  const w=window.open("","_blank");
+
  if(!w){
   alert("Please allow pop-ups for this website to generate your PDF.");
   return;
  }
 
- const table=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
- w.document.write(`<!DOCTYPE html><html><head><title>Ringgit Cost Averaging - Maven Group</title>
- <style>
- body{font-family:Arial,sans-serif;color:#20242b;padding:35px}
- h1{font-size:24px;margin-bottom:5px}
- .sub{color:#777;font-size:12px;margin-bottom:25px}
- table{width:100%;border-collapse:collapse;font-size:13px}
- td{padding:12px;border-bottom:1px solid #e8eaee}
- td:last-child{text-align:right;font-weight:bold}
- .foot{margin-top:25px;font-size:10px;color:#888;line-height:1.6}
- </style></head><body>
- <h1>MAVEN GROUP | Ringgit Cost Averaging</h1>
- <div class="sub">Investment calculation summary · ${d.date}</div>
- <table>${table}</table>
- <div class="foot">For illustration and educational purposes only. This calculation excludes fees and charges. Actual investment values fluctuate with NAV. Past performance is not indicative of future results.</div>
- <script>window.onload=function(){window.print();}<\/script>
- </body></html>`);
+ const signClass=value=>value>0?"positive":value<0?"negative":"neutral";
+ const signedMoney=value=>value>0?"+"+money(value):value<0?"-"+money(Math.abs(value)):money(0);
+ const signedPercent=value=>(value>0?"+":"")+Number(value).toFixed(2)+"%";
+
+ const beforeRows=[
+  ["Existing units",d.oldUnits.toLocaleString("en-MY",{maximumFractionDigits:4})],
+  ["Average cost NAV",d.oldCost.toFixed(4)],
+  ["Total invested cost",money(d.oldUnits*d.oldCost)],
+  ["Current portfolio value",money(d.beforeValue)],
+  ["Unrealised gain / loss",signedMoney(d.beforeGain),signClass(d.beforeGain)],
+  ["Portfolio return",signedPercent(d.beforeReturnPct),signClass(d.beforeReturnPct)]
+ ];
+
+ const afterRows=[
+  ["Total units",d.totalUnits.toLocaleString("en-MY",{minimumFractionDigits:4,maximumFractionDigits:4})],
+  ["New average cost NAV",d.average.toFixed(4)],
+  ["Total invested cost",money(d.totalCost)],
+  ["Portfolio value after top-up",money(d.afterValue)],
+  ["Unrealised gain / loss",signedMoney(d.gain),signClass(d.gain)],
+  ["Portfolio return",signedPercent(d.returnPct),signClass(d.returnPct)]
+ ];
+
+ const makeRows=rows=>rows.map(row=>
+  '<tr><td>'+escapeHTML(row[0])+'</td><td class="'+(row[2]||"")+'">'+escapeHTML(row[1])+'</td></tr>'
+ ).join("");
+
+ const summaryRows=[
+  ["Additional investment",money(d.topup)],
+  ["Purchase NAV",d.buyNav.toFixed(4)],
+  ["Current NAV",d.currentNav.toFixed(4)],
+  ["Additional units purchased",d.additionalUnits.toLocaleString("en-MY",{minimumFractionDigits:4,maximumFractionDigits:4})]
+ ];
+
+ w.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maven Group - RCA Report</title>
+<style>
+@page{size:A4 landscape;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#20242b;margin:0;font-size:11px}
+.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #16845b;padding-bottom:12px;margin-bottom:14px}
+.brand{font-size:12px;font-weight:800;letter-spacing:2px;color:#16845b}
+h1{font-size:22px;margin:5px 0}
+.meta{font-size:10px;color:#777;line-height:1.6;text-align:right}
+.fund{font-size:12px;color:#555;margin-top:5px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 17px}
+.summary-card{border:1px solid #e8eaee;border-radius:7px;padding:10px}
+.summary-card span{display:block;color:#858b95;font-size:9px;margin-bottom:6px}
+.summary-card strong{font-size:14px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid #e2e6e9;border-radius:8px;overflow:hidden}
+.panel-head{padding:11px 13px;background:#f5f7f6;border-bottom:1px solid #e2e6e9}
+.panel-head h2{font-size:14px;margin:0}
+.panel-head p{font-size:9px;color:#777;margin:4px 0 0}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 12px;border-bottom:1px solid #edf0f2;font-size:10px}
+td:first-child{color:#626a72}
+td:last-child{text-align:right;font-weight:700}
+tr:last-child td{border-bottom:0}
+.positive{color:#16845b}
+.negative{color:#d95353}
+.neutral{color:#858b95}
+.footer{border-top:1px solid #e8eaee;margin-top:17px;padding-top:9px;font-size:8px;line-height:1.55;color:#858b95}
+.disclaimer{font-weight:700;color:#666;margin-bottom:3px}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="header">
+ <div>
+  <div class="brand">MAVEN GROUP | INVESTMENT INTELLIGENCE</div>
+  <h1>Ringgit Cost Averaging Report</h1>
+  <div class="fund">${escapeHTML(d.fund)}</div>
+ </div>
+ <div class="meta">
+  <strong>PORTFOLIO COMPARISON</strong><br>
+  Calculation date: ${escapeHTML(d.date)}<br>
+  Currency: Malaysian Ringgit (RM)
+ </div>
+</div>
+
+<div class="summary">
+ ${summaryRows.map(row=>'<div class="summary-card"><span>'+escapeHTML(row[0])+'</span><strong>'+escapeHTML(row[1])+'</strong></div>').join("")}
+</div>
+
+<div class="columns">
+ <div class="panel">
+  <div class="panel-head">
+   <h2>BEFORE TOP-UP</h2>
+   <p>Existing investment position</p>
+  </div>
+  <table>${makeRows(beforeRows)}</table>
+ </div>
+ <div class="panel">
+  <div class="panel-head">
+   <h2>AFTER TOP-UP</h2>
+   <p>Illustrative position after additional investment</p>
+  </div>
+  <table>${makeRows(afterRows)}</table>
+ </div>
+</div>
+
+<div class="footer">
+ <div class="disclaimer">IMPORTANT INFORMATION & DISCLAIMER</div>
+ This report is for illustration and educational purposes only. Calculations are based on the inputs provided and assume the stated purchase NAV for additional units. The estimated value of additional units is calculated using the current NAV entered. Figures exclude fees, charges, taxes and distributions unless otherwise stated. Actual investment values and returns fluctuate with market conditions and NAV. This report is not a guarantee of future performance or a recommendation to buy, hold or sell any investment.
+ <br><br>
+ MAVEN GROUP | Investment Intelligence
+</div>
+
+<script>
+window.onload=function(){window.print();};
+<\/script>
+</body>
+</html>`);
+
  w.document.close();
+}
+
+function setupCalculatorListeners(){
+ const ids=["oldUnits","oldCost","currentValue","currentNav","topup","buyNav"];
+ ids.forEach(id=>{
+  const input=document.getElementById(id);
+  input.addEventListener("input",calculate);
+  input.addEventListener("change",calculate);
+ });
 }
 
 async function init(){
@@ -1088,6 +1264,8 @@ async function init(){
  showDailyTip();
  renderGeneralInsight();
  document.getElementById("navDate").value=new Date().toISOString().slice(0,10);
+
+ setupCalculatorListeners();
 
  await loadRemoteNAV();
 
