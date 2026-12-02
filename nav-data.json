@@ -1,6 +1,128 @@
 {
-  "status": "MANUAL",
-  "message": "Official NAV data source connection is not configured yet.",
-  "lastUpdated": "2026-12-02T04:37:56.260357+00:00",
-  "funds": []
+  "status": "AUTO",
+  "updatedAt": "2026-12-02T04:55:21.649018+00:00",
+  "source": "Official Kenanga pricing pages",
+  "errors": [],
+  "funds": {
+    "asnita": {
+      "name": "Kenanga ASnitaBOND Fund",
+      "nav": 0.684,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 0.684
+        }
+      ]
+    },
+    "balanced": {
+      "name": "Kenanga Islamic Balanced Fund",
+      "nav": 0.4442,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 0.4442
+        }
+      ]
+    },
+    "money": {
+      "name": "Kenanga Islamic Money Market Fund",
+      "nav": 0.5355,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 0.5355
+        }
+      ]
+    },
+    "extra": {
+      "name": "Kenanga SyariahEXTRA Fund",
+      "nav": 0.3963,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 0.3963
+        }
+      ]
+    },
+    "growthopp": {
+      "name": "Kenanga Shariah Growth Opportunities Fund",
+      "nav": 1.4376,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 1.4376
+        }
+      ]
+    },
+    "growth": {
+      "name": "Kenanga Syariah Growth Fund",
+      "nav": 1.2839,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 1.2839
+        }
+      ]
+    },
+    "cash": {
+      "name": "Kenanga Islamic Cash Fund",
+      "nav": 1.0601,
+      "date": "2026-12-01",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "nav": 1.0601
+        }
+      ]
+    },
+    "global": {
+      "name": "Kenanga Global Islamic Fund",
+      "nav": 0.704,
+      "date": "2026-11-30",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "nav": 0.704
+        }
+      ]
+    },
+    "asia": {
+      "name": "Kenanga Islamic Asia Pacific (ex Japan) Total Return Fund",
+      "nav": 1.4298,
+      "date": "2026-11-30",
+      "source": "https://www.kenangainvestors.com.my/fund-list",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "nav": 1.4298
+        }
+      ]
+    },
+    "nomura": {
+      "name": "Nomura Global Shariah Semiconductor Equity Fund - MYR",
+      "nav": 1.0519,
+      "date": "2026-11-30",
+      "source": "https://www.kenanga.com.my/ms/platform-dalam-talian/kenwealth/pricing-rates/unit-trusts/page/34/",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "nav": 1.0519
+        }
+      ]
+    }
+  }
 }
