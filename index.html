@@ -116,5 +116,92 @@ footer{text-align:center;padding:35px;color:#888;font-size:12px}
  <h2>DCA & Top-Up Calculator</h2>
  <p class="sub">Compare your investment position before and after an additional purchase.</p>
  <div class="panel">
-  <h3>01 · Existing Investment</h3>
-  <label>Existing units</label><input type="number" id
+  
+<h3>01 · Existing Investment</h3>
+<label>Existing units</label>
+<input type="number" id="oldUnits" value="25000" min="0">
+<label>Existing average cost NAV (RM)</label>
+<input type="number" id="oldCost" value="1.20" min="0" step="any">
+<label>Current NAV (RM)</label>
+<input type="number" id="currentNav" value="1.30" min="0" step="any">
+
+<h3>02 · Additional Top-Up</h3>
+<label>Top-up amount (RM)</label>
+<input type="number" id="topup" value="5000" min="0">
+<label>Purchase NAV (RM)</label>
+<input type="number" id="buyNav" value="1.30" min="0" step="any">
+
+<button onclick="calculate()">Calculate Investment</button>
+</div>
+
+<div class="panel">
+<h3>03 · Investment Comparison</h3>
+<div class="resultgrid">
+ <div class="result"><small>Before Top-Up Value</small><strong id="beforeValue">RM0.00</strong></div>
+ <div class="result"><small>Additional Units</small><strong id="addedUnits">0.0000</strong></div>
+ <div class="result"><small>Total Units After Top-Up</small><strong id="totalUnits">0.0000</strong></div>
+ <div class="result"><small>Total Invested Cost</small><strong id="totalCost">RM0.00</strong></div>
+ <div class="result"><small>New Average Cost NAV</small><strong id="newAverage">RM0.0000</strong></div>
+ <div class="result"><small>Portfolio Value After Top-Up</small><strong id="afterValue">RM0.00</strong></div>
+ <div class="result"><small>Unrealised Gain / Loss</small><strong id="gainLoss">RM0.00</strong></div>
+ <div class="result"><small>Return</small><strong id="returnPct">0.00%</strong></div>
+</div>
+<p class="notice" id="calcNote">Illustrative calculation only.</p>
+</div>
+</section>
+</main>
+
+<footer>MOK. Investment Intelligence · For illustration purposes only.</footer>
+
+<script>
+function money(n){
+ return "RM"+n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function calculate(){
+ const units=Number(document.getElementById("oldUnits").value);
+ const cost=Number(document.getElementById("oldCost").value);
+ const nav=Number(document.getElementById("currentNav").value);
+ const topup=Number(document.getElementById("topup").value);
+ const buy=Number(document.getElementById("buyNav").value);
+
+ if(units<0||cost<=0||nav<=0||topup<0||buy<=0||
+ ![units,cost,nav,topup,buy].every(Number.isFinite)){
+  alert("Please enter valid positive values. Units and top-up may be zero.");
+  return;
+ }
+
+ const oldCostTotal=units*cost;
+ const before=units*nav;
+ const extra=topup/buy;
+ const totalUnits=units+extra;
+ const totalCost=oldCostTotal+topup;
+ const average=totalUnits?totalCost/totalUnits:0;
+ const after=totalUnits*nav;
+ const profit=after-totalCost;
+ const pct=totalCost?profit/totalCost*100:0;
+
+ document.getElementById("beforeValue").textContent=money(before);
+ document.getElementById("addedUnits").textContent=extra.toFixed(4);
+ document.getElementById("totalUnits").textContent=totalUnits.toFixed(4);
+ document.getElementById("totalCost").textContent=money(totalCost);
+ document.getElementById("newAverage").textContent=average.toFixed(4);
+ document.getElementById("afterValue").textContent=money(after);
+
+ const gl=document.getElementById("gainLoss");
+ gl.textContent=(profit>=0?"+":"")+money(profit);
+ gl.className=profit>=0?"green":"red";
+
+ const rp=document.getElementById("returnPct");
+ rp.textContent=(pct>=0?"+":"")+pct.toFixed(2)+"%";
+ rp.className=pct>=0?"green":"red";
+
+ document.getElementById("calcNote").textContent=
+ "Before and after values use Current NAV RM"+nav.toFixed(4)+
+ ". New units are calculated using Purchase NAV RM"+buy.toFixed(4)+
+ ". Total cost includes the existing investment cost plus top-up.";
+}
+calculate();
+</script>
+</body>
+</html>
+
