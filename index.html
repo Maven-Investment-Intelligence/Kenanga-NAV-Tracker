@@ -40,7 +40,8 @@ p{line-height:1.6}
 .red{color:var(--red)!important}
 .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
 label{font-size:12px;font-weight:600;color:#555;display:block}
-input,select{width:100%;padding:12px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;font-size:14px;margin:7px 0 16px;color:var(--ink)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;font-size:14px;margin:7px 0 16px;color:var(--ink);font-family:inherit}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
 button{background:var(--green);color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:700;cursor:pointer}
 button:hover{opacity:.85}
 button.secondary{background:#edf0f2;color:#333}
@@ -75,6 +76,9 @@ canvas{display:block;width:100%;height:310px;background:white;border:1px solid v
 .eventtag{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--green)}
 .eventcard button{align-self:flex-start;margin-top:8px}
 .pdf-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.weekly-card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:18px}
+.weekly-copy{background:#f5f7f6;border:1px solid var(--line);border-radius:10px;padding:16px;white-space:pre-wrap;line-height:1.7;font-size:14px;margin:14px 0}
+.weekly-actions{display:flex;gap:10px;flex-wrap:wrap}
 footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 @media(max-width:800px){
  header{position:static;align-items:flex-start;flex-direction:column}
@@ -94,12 +98,13 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 <body>
 
 <header>
- <div class="logo">MOK<span>.</span></div>
+ <div class="logo">MAVEN<span>.</span></div>
  <nav>
   <a href="#overview">Overview</a>
   <a href="#nav">NAV Tracker</a>
   <a href="#tracking">Fund Tracking</a>
   <a href="#insights">Market Insight</a>
+  <a href="#weekly">Weekly Insight</a>
   <a href="#calculator">Ringgit Cost Averaging</a>
   <a href="#navmanager">NAV Manager</a>
  </nav>
@@ -114,7 +119,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <h1>Investment Dashboard</h1>
    <p class="sub">Monitor funds. Understand markets. Plan investments.</p>
   </div>
-  <span class="pill">MOK · 2026</span>
+  <span class="pill" id="updatedDate">UPDATED —</span>
  </div>
 
  <div class="tipcard">
@@ -202,7 +207,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    </div>
    <button class="small" onclick="copyInsight('fed')">Copy for Client</button>
   </div>
-
   <div class="eventcard">
    <div class="eventtag">GLOBAL · TECHNOLOGY</div>
    <div class="eventbody">
@@ -211,7 +215,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    </div>
    <button class="small" onclick="copyInsight('ai')">Copy for Client</button>
   </div>
-
   <div class="eventcard">
    <div class="eventtag">ASIA · CHINA ECONOMY</div>
    <div class="eventbody">
@@ -220,7 +223,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    </div>
    <button class="small" onclick="copyInsight('china')">Copy for Client</button>
   </div>
-
   <div class="eventcard">
    <div class="eventtag">MALAYSIA · DOMESTIC ECONOMY</div>
    <div class="eventbody">
@@ -229,7 +231,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    </div>
    <button class="small" onclick="copyInsight('my')">Copy for Client</button>
   </div>
-
   <div class="eventcard">
    <div class="eventtag">GLOBAL · BONDS & FIXED INCOME</div>
    <div class="eventbody">
@@ -238,7 +239,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    </div>
    <button class="small" onclick="copyInsight('bonds')">Copy for Client</button>
   </div>
-
   <div class="eventcard">
    <div class="eventtag">GLOBAL · ENERGY & GEOPOLITICS</div>
    <div class="eventbody">
@@ -251,6 +251,59 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
  <p class="notice">These are key developments to monitor, not verified breaking-news headlines. Review current market data before presenting any event as a latest update. Educational information only, not a recommendation to buy or sell.</p>
 </section>
 
+<section class="section" id="weekly">
+ <div class="eyebrow">CLIENT COMMUNICATION</div>
+ <h2>Weekly Client Intelligence</h2>
+ <p class="sub">Ready-to-share investment insights for clients and prospects.</p>
+
+ <div class="weekly-card">
+  <span class="pill">TYPE 01 · GENERAL INSIGHT</span>
+  <h3>Weekly Investment Education</h3>
+  <p class="sub">A simple investment thought to build awareness and maintain engagement.</p>
+  <div class="weekly-copy" id="generalInsightText"></div>
+  <div class="weekly-actions">
+   <button onclick="nextGeneralInsight()">Next Insight</button>
+   <button class="secondary" onclick="copyWeekly('general')">Copy Broadcast</button>
+  </div>
+ </div>
+
+ <div class="weekly-card">
+  <span class="pill">TYPE 02 · MARKET UPDATE</span>
+  <h3>Market Update & Portfolio Review Invitation</h3>
+  <p class="sub">Enter verified market developments below, then generate a client-friendly message to open a conversation and set a review meeting.</p>
+
+  <label>Market topic / headline</label>
+  <input id="marketTopic" placeholder="e.g. US interest rates, Ringgit movement, semiconductor sector">
+
+  <label>Verified market development</label>
+  <textarea id="marketDevelopment" placeholder="Enter the latest verified market development, figures and source..."></textarea>
+
+  <label>Why it matters to investors</label>
+  <textarea id="marketImpact" placeholder="Explain the potential impact on markets or relevant portfolio exposure..."></textarea>
+
+  <label>Suggested meeting purpose</label>
+  <select id="meetingPurpose">
+   <option value="review your current investment portfolio and discuss whether it remains aligned with your financial goals">Portfolio review</option>
+   <option value="discuss the latest market developments and their potential impact on your investments">Market update discussion</option>
+   <option value="review your investment strategy, risk exposure and potential opportunities">Investment strategy review</option>
+   <option value="review your current portfolio and discuss possible rebalancing considerations">Portfolio rebalancing discussion</option>
+  </select>
+
+  <label>Meeting invitation style</label>
+  <select id="meetingStyle">
+   <option value="friendly">Friendly & casual</option>
+   <option value="professional">Professional</option>
+  </select>
+
+  <button onclick="generateMarketUpdate()">Generate Client Broadcast</button>
+  <div class="weekly-copy" id="marketUpdateOutput">Your market update message will appear here.</div>
+  <div class="weekly-actions">
+   <button class="secondary" onclick="copyWeekly('market')">Copy Market Broadcast</button>
+  </div>
+  <p class="notice">Always verify market figures, dates and sources before sharing. This tool does not automatically fetch live market news.</p>
+ </div>
+</section>
+
 <section class="section" id="calculator">
  <div class="eyebrow">INVESTMENT PLANNING</div>
  <h2>Ringgit Cost Averaging</h2>
@@ -261,18 +314,17 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <h3>01 · Investment Details</h3>
    <label>Kenanga / Nomura fund</label>
    <select id="dcaFund" onchange="selectDcaFund()"></select>
-
    <label>Current NAV (RM)</label>
    <input type="number" id="currentNav" min="0" step="any" placeholder="NAV will load automatically">
    <p class="notice" id="navSource">Select a fund to load its latest NAV.</p>
-
    <hr>
    <h3>02 · Existing Investment</h3>
    <label>Existing units</label>
    <input type="number" id="oldUnits" value="25000" min="0" step="any">
    <label>Existing average cost NAV (RM)</label>
    <input type="number" id="oldCost" value="1.20" min="0" step="any">
-
+   <label>Current investment value (RM)</label>
+   <input type="number" id="currentValue" min="0" step="any" placeholder="Enter current portfolio value">
    <hr>
    <h3>03 · Additional Investment</h3>
    <label>Top-up amount (RM)</label>
@@ -287,6 +339,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
    <div class="resultgrid">
     <div class="result"><small>Portfolio Value Before Top-Up</small><strong id="beforeValue">RM0.00</strong></div>
     <div class="result"><small>Existing Unrealised Gain / Loss</small><strong id="beforeGain">RM0.00</strong></div>
+    <div class="result"><small>Portfolio Return Before Top-Up</small><strong id="beforeReturnPct">0.00%</strong></div>
     <div class="result"><small>Additional Units Purchased</small><strong id="addedUnits">0.0000</strong></div>
     <div class="result"><small>Total Units After Top-Up</small><strong id="totalUnits">0.0000</strong></div>
     <div class="result"><small>Total Invested Cost</small><strong id="totalCost">RM0.00</strong></div>
@@ -337,7 +390,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 </section>
 
 </main>
-<footer>MOK. Investment Intelligence · For illustration and educational purposes only.</footer>
+<footer>MAVEN GROUP. Investment Intelligence · For illustration and educational purposes only.</footer>
 
 <script>
 const funds = [
@@ -393,6 +446,75 @@ const dailyTips = [
  {category:"RISK MANAGEMENT",title:"Review your concentration risk",text:"A portfolio may hold several funds but still be concentrated in similar sectors or companies. Look beyond the number of funds you own."},
  {category:"LONG-TERM INVESTING",title:"Patience is part of the process",text:"Investment outcomes are uncertain and rarely move in a straight line. A clear plan and regular reviews can help keep decisions disciplined."}
 ];
+
+const generalInsights = [
+ {
+  title:"The importance of reviewing your portfolio",
+  text:"A portfolio should not be left unattended. Market conditions, investment goals and personal circumstances can change over time.\n\nA periodic review helps you understand what is working, identify concentration risks and check whether your investments remain aligned with your objectives.\n\nThe purpose is not to make changes every time the market moves, but to make informed decisions with a clear strategy."
+ },
+ {
+  title:"Market volatility and investor behaviour",
+  text:"Market volatility is part of investing. Prices can move in response to economic data, interest rates, company earnings and global developments.\n\nInstead of reacting to every headline, investors should revisit their original objectives, investment horizon and risk tolerance.\n\nA disciplined approach can help avoid emotional decisions during uncertain periods."
+ },
+ {
+  title:"Why diversification matters",
+  text:"Diversification is more than simply owning several funds. It is about understanding the underlying exposure across sectors, regions and asset classes.\n\nA portfolio holding multiple funds may still have overlapping investments or concentration in the same market themes.\n\nReviewing the overall exposure can help investors understand the risks they are taking."
+ },
+ {
+  title:"Consistency in long-term investing",
+  text:"Successful investing is not always about finding the perfect time to enter the market. It also involves having a realistic plan and staying consistent.\n\nRegular investing may help build discipline, provided the amount is affordable and suitable for your financial situation.\n\nRemember, consistency does not guarantee returns or eliminate investment risk."
+ },
+ {
+  title:"Understanding your investment objective",
+  text:"Every investment should have a purpose. Is it for wealth accumulation, retirement, education or another long-term financial goal?\n\nThe purpose, time horizon and ability to accept risk should guide the investment approach.\n\nBefore making changes, make sure the portfolio still serves the reason you started investing."
+ },
+ {
+  title:"Don't judge a fund by NAV alone",
+  text:"A lower NAV does not automatically mean a fund is cheaper, while a higher NAV does not necessarily mean it is expensive.\n\nInvestors should consider the fund's objective, underlying holdings, performance over suitable periods, risk profile and charges.\n\nUnderstanding what you own is more important than focusing on a single number."
+ }
+];
+
+let generalInsightIndex=0;
+
+function renderGeneralInsight(){
+ const item=generalInsights[generalInsightIndex%generalInsights.length];
+ document.getElementById("generalInsightText").textContent=item.title+"\n\n"+item.text;
+}
+
+function nextGeneralInsight(){
+ generalInsightIndex=(generalInsightIndex+1)%generalInsights.length;
+ renderGeneralInsight();
+}
+
+function generateMarketUpdate(){
+ const topic=document.getElementById("marketTopic").value.trim();
+ const development=document.getElementById("marketDevelopment").value.trim();
+ const impact=document.getElementById("marketImpact").value.trim();
+ const purpose=document.getElementById("meetingPurpose").value;
+ const style=document.getElementById("meetingStyle").value;
+ const output=document.getElementById("marketUpdateOutput");
+
+ if(!topic||!development||!impact){
+  alert("Please complete the market topic, verified development and investor impact.");
+  return;
+ }
+
+ const greeting=style==="professional"?"Dear Client,":"Hi! Hope you're doing well.";
+ const closing=style==="professional"?"Please let me know if you would be available for a short discussion. I would be happy to arrange a convenient time.":"If you're available, let's catch up for a short discussion. We can arrange a time that works for you.";
+
+ const message=
+ greeting+"\n\n"+
+ "WEEKLY MARKET UPDATE: "+topic.toUpperCase()+"\n\n"+
+ development+"\n\n"+
+ "Why this matters to investors:\n"+
+ impact+"\n\n"+
+ "With these developments, it may be a good time to "+purpose+".\n\n"+
+ closing+"\n\n"+
+ "Maven Group | Investment Intelligence\n"+
+ "For discussion and educational purposes. Market conditions and investment values may change.";
+
+ output.textContent=message;
+}
 
 function showDailyTip(){
  const index=Math.floor(Date.now()/86400000)%dailyTips.length;
@@ -496,6 +618,22 @@ function formatUpdateTime(value){
  const d=new Date(value);
  if(Number.isNaN(d.getTime())) return value;
  return d.toLocaleString("en-MY",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kuala_Lumpur"})+" MYT";
+}
+
+function updateHeaderDate(){
+ const el=document.getElementById("updatedDate");
+ if(remoteMeta.updatedAt){
+  const d=new Date(remoteMeta.updatedAt);
+  if(!Number.isNaN(d.getTime())){
+   el.textContent="UPDATED "+d.toLocaleDateString("en-MY",{
+    day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kuala_Lumpur"
+   }).toUpperCase();
+   return;
+  }
+ }
+ el.textContent="UPDATED "+new Date().toLocaleDateString("en-MY",{
+  day:"2-digit",month:"short",year:"numeric",timeZone:"Asia/Kuala_Lumpur"
+ }).toUpperCase();
 }
 
 function populateFundSelects(){
@@ -650,33 +788,41 @@ function calculate(){
  const oldUnits=Number(document.getElementById("oldUnits").value);
  const oldCost=Number(document.getElementById("oldCost").value);
  const currentNav=Number(document.getElementById("currentNav").value);
+ const currentValueRaw=document.getElementById("currentValue").value.trim();
+ const currentValue=currentValueRaw===""&&oldUnits===0?0:Number(currentValueRaw);
  const topup=Number(document.getElementById("topup").value);
  let buyNav=Number(document.getElementById("buyNav").value);
 
  if(!document.getElementById("buyNav").value) buyNav=currentNav;
 
- const vals=[oldUnits,oldCost,currentNav,topup,buyNav];
+ const vals=[oldUnits,oldCost,currentNav,currentValue,topup,buyNav];
 
  if(!vals.every(Number.isFinite)||oldUnits<0||oldCost<=0||
- currentNav<=0||topup<0||buyNav<=0){
-  document.getElementById("calcNote").textContent="Enter valid investment details and a current NAV above zero to calculate.";
+ currentNav<=0||currentValueRaw===""&&oldUnits>0||
+ currentValue<0||topup<0||buyNav<=0){
+  document.getElementById("calcNote").textContent="Enter valid investment details, current investment value and a current NAV above zero to calculate.";
   lastCalculation=null;
   return;
  }
 
  const existingCost=oldUnits*oldCost;
- const beforeValue=oldUnits*currentNav;
+ const beforeValue=currentValue;
  const beforeGain=beforeValue-existingCost;
+ const beforeReturnPct=existingCost>0?(beforeGain/existingCost)*100:0;
  const additionalUnits=topup/buyNav;
  const totalUnits=oldUnits+additionalUnits;
  const totalCost=existingCost+topup;
  const average=totalUnits>0?totalCost/totalUnits:0;
- const afterValue=totalUnits*currentNav;
+ const afterValue=currentValue+(additionalUnits*currentNav);
  const gain=afterValue-totalCost;
  const returnPct=totalCost>0?(gain/totalCost)*100:0;
 
  document.getElementById("beforeValue").textContent=money(beforeValue);
  setGain("beforeGain",beforeGain);
+ const brp=document.getElementById("beforeReturnPct");
+ brp.textContent=(beforeReturnPct>=0?"+":"")+beforeReturnPct.toFixed(2)+"%";
+ brp.className=beforeReturnPct>=0?"green":"red";
+
  document.getElementById("addedUnits").textContent=additionalUnits.toFixed(4);
  document.getElementById("totalUnits").textContent=totalUnits.toFixed(4);
  document.getElementById("totalCost").textContent=money(totalCost);
@@ -692,14 +838,14 @@ function calculate(){
  lastCalculation={
   fund:fund?fund.name:"Selected fund",
   date:new Date().toLocaleDateString("en-MY"),
-  oldUnits,oldCost,currentNav,topup,buyNav,
-  beforeValue,beforeGain,additionalUnits,totalUnits,totalCost,
+  oldUnits,oldCost,currentNav,currentValue,topup,buyNav,
+  beforeValue,beforeGain,beforeReturnPct,additionalUnits,totalUnits,totalCost,
   average,afterValue,gain,returnPct
  };
 
  document.getElementById("calcNote").textContent=
- "Valuation before and after top-up uses current NAV RM"+
- currentNav.toFixed(4)+". Additional units use purchase NAV RM"+
+ "Existing portfolio value is based on the current value entered. Additional units are valued at current NAV RM"+
+ currentNav.toFixed(4)+". Purchase units use purchase NAV RM"+
  buyNav.toFixed(4)+". Total invested cost includes existing cost plus top-up. Excludes fees and charges.";
 }
 
@@ -824,6 +970,7 @@ function renderAll(){
  renderHistory();
  drawPerformanceChart();
  updateDataStatus();
+ updateHeaderDate();
 }
 
 async function refreshDashboard(){
@@ -865,6 +1012,22 @@ function copyInsight(key){
  copyText(clientInsights[key]);
 }
 
+function copyWeekly(type){
+ let text="";
+ if(type==="general"){
+  const item=generalInsights[generalInsightIndex%generalInsights.length];
+  text=item.title+"\n\n"+item.text+"\n\nMaven Group | Investment Intelligence\nFor educational purposes only.";
+ }else{
+  const output=document.getElementById("marketUpdateOutput").textContent;
+  if(!output||output==="Your market update message will appear here."){
+   alert("Please generate your market update first.");
+   return;
+  }
+  text=output;
+ }
+ copyText(text);
+}
+
 function downloadRcaPDF(){
  calculate();
  if(!lastCalculation){
@@ -878,11 +1041,13 @@ function downloadRcaPDF(){
   ["Calculation date",d.date],
   ["Existing units",d.oldUnits.toLocaleString("en-MY",{maximumFractionDigits:4})],
   ["Existing average cost NAV",d.oldCost.toFixed(4)],
+  ["Current investment value before top-up",money(d.currentValue)],
   ["Current NAV",d.currentNav.toFixed(4)],
   ["Additional investment",money(d.topup)],
   ["Purchase NAV",d.buyNav.toFixed(4)],
   ["Portfolio value before top-up",money(d.beforeValue)],
   ["Unrealised gain / loss before top-up",money(d.beforeGain)],
+  ["Portfolio return before top-up",d.beforeReturnPct.toFixed(2)+"%"],
   ["Additional units purchased",d.additionalUnits.toFixed(4)],
   ["Total units after top-up",d.totalUnits.toFixed(4)],
   ["Total invested cost",money(d.totalCost)],
@@ -899,7 +1064,7 @@ function downloadRcaPDF(){
  }
 
  const table=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
- w.document.write(`<!DOCTYPE html><html><head><title>Ringgit Cost Averaging - MOK</title>
+ w.document.write(`<!DOCTYPE html><html><head><title>Ringgit Cost Averaging - Maven Group</title>
  <style>
  body{font-family:Arial,sans-serif;color:#20242b;padding:35px}
  h1{font-size:24px;margin-bottom:5px}
@@ -909,7 +1074,7 @@ function downloadRcaPDF(){
  td:last-child{text-align:right;font-weight:bold}
  .foot{margin-top:25px;font-size:10px;color:#888;line-height:1.6}
  </style></head><body>
- <h1>MOK. | Ringgit Cost Averaging</h1>
+ <h1>MAVEN GROUP | Ringgit Cost Averaging</h1>
  <div class="sub">Investment calculation summary · ${d.date}</div>
  <table>${table}</table>
  <div class="foot">For illustration and educational purposes only. This calculation excludes fees and charges. Actual investment values fluctuate with NAV. Past performance is not indicative of future results.</div>
@@ -921,6 +1086,7 @@ function downloadRcaPDF(){
 async function init(){
  populateFundSelects();
  showDailyTip();
+ renderGeneralInsight();
  document.getElementById("navDate").value=new Date().toISOString().slice(0,10);
 
  await loadRemoteNAV();
