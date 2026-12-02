@@ -32,7 +32,7 @@ jobs:
           import re
           import requests
           from bs4 import BeautifulSoup
-          from datetime import datetime
+          from datetime import datetime, timezone
           from pathlib import Path
 
           HEADERS = {
@@ -163,7 +163,16 @@ jobs:
           else:
               old_data = {}
 
+          # Ensure the old database has the expected structure.
+          if not isinstance(old_data, dict):
+              old_data = {}
+
           old_funds = old_data.get("funds", {})
+
+          # Older versions may have saved funds as a list: [].
+          if not isinstance(old_funds, dict):
+              old_funds = {}
+
           new_funds = {}
           errors = []
 
@@ -173,11 +182,19 @@ jobs:
                   current = find_fund(rows, fund_id, source_type)
 
                   previous = old_funds.get(fund_id, {})
+
+                  if not isinstance(previous, dict):
+                      previous = {}
+
                   history = previous.get("history", [])
+
+                  if not isinstance(history, list):
+                      history = []
 
                   history = [
                       item for item in history
-                      if item.get("date") != current["date"]
+                      if isinstance(item, dict)
+                      and item.get("date") != current["date"]
                   ]
 
                   history.append({
@@ -203,19 +220,18 @@ jobs:
                   errors.append(f"{name}: {error}")
                   print("ERROR:", name, error)
 
-                  if fund_id in old_funds:
-                      new_funds[fund_id] = old_funds[fund_id]
+                  previous = old_funds.get(fund_id, {})
 
-          if errors:
-              raise RuntimeError(
-                  "Some NAV records could not be verified:\n" +
-                  "\n".join(errors)
-              )
+                  if isinstance(previous, dict) and previous:
+                      new_funds[fund_id] = previous
+
+          status = "PARTIAL" if errors else "AUTO"
 
           data = {
-              "status": "AUTO",
-              "updatedAt": datetime.utcnow().isoformat() + "Z",
+              "status": status,
+              "updatedAt": datetime.now(timezone.utc).isoformat(),
               "source": "Official Kenanga pricing pages",
+              "errors": errors,
               "funds": new_funds
           }
 
@@ -223,7 +239,12 @@ jobs:
               json.dumps(data, indent=2, ensure_ascii=False)
           )
 
-          print("NAV database successfully updated.")
+          print("--------------------------------")
+          print("NAV DATABASE UPDATE COMPLETED")
+          print("Status:", status)
+          print("Funds saved:", len(new_funds))
+          print("Errors:", len(errors))
+          print("--------------------------------")
           PY
 
           python update_nav.py
