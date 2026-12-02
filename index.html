@@ -6,202 +6,410 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOK | Investment Intelligence</title>
 <style>
-:root{--bg:#f5f6f8;--white:#fff;--ink:#20242b;--muted:#858b95;--line:#e8eaee;--green:#16845b;--pale:#eaf5ef;--red:#d95353}
+:root {
+  --bg:#f5f6f8;
+  --white:#ffffff;
+  --ink:#20242b;
+  --muted:#858b95;
+  --line:#e8eaee;
+  --green:#16845b;
+  --pale:#eaf5ef;
+  --red:#d95353;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-header{background:white;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:800}.logo span{color:var(--green)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+header{
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--green)}
 nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{font-size:13px;color:#666;text-decoration:none}
+nav a:hover{color:var(--green)}
 main{max-width:1150px;margin:auto;padding:35px 5%}
 h1{font-size:34px;letter-spacing:-1px;margin:10px 0}
-h2{font-size:21px}
+h2{font-size:22px;margin:10px 0}
 h3{font-size:16px}
 p{line-height:1.6}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:bold}
-.sub,.muted{color:var(--muted);font-size:13px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.stats,.grid,.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:25px 0}
-.stats{grid-template-columns:repeat(3,1fr)}
-.panel,.stat,.fund,.insight{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
-.stat strong{display:block;font-size:26px;margin-top:10px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700}
+.sub,.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.top,.sectionhead{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+}
+.section{margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat,.panel,.fund,.insight{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:20px;
+}
 .stat small{color:var(--muted)}
-.section{margin-top:35px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stat strong{display:block;font-size:27px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:20px 0}
 .price{font-size:29px;font-weight:700;margin:12px 0 5px}
-.green{color:var(--green)}.red{color:var(--red)}
-.pill{background:var(--pale);color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;font-size:14px;margin:7px 0 15px}
+.pill{
+  display:inline-block;background:var(--pale);color:var(--green);
+  padding:6px 10px;border-radius:20px;font-size:11px;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+input,select{
+  width:100%;padding:12px;border:1px solid var(--line);
+  background:#fafbfc;border-radius:8px;font-size:14px;
+  margin:7px 0 16px;color:var(--ink);
+}
 label{font-size:12px;font-weight:600;color:#555}
-button{background:var(--green);color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
+button{
+  background:var(--green);color:white;border:0;
+  padding:13px 18px;border-radius:9px;
+  font-weight:700;cursor:pointer;
+}
 button:hover{opacity:.85}
-.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
 .result{background:#f5f7f6;border-radius:10px;padding:15px}
-.result small{color:var(--muted);font-size:11px}
-.result strong{display:block;font-size:21px;margin-top:8px;overflow-wrap:anywhere}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{text-align:left;padding:12px 7px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:500}
-.notice{font-size:11px;color:#888;line-height:1.6}
-footer{text-align:center;padding:35px;color:#888;font-size:12px}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.stats,.grid,.insights{grid-template-columns:1fr}h1{font-size:28px}}
+.result small{font-size:11px;color:var(--muted)}
+.result strong{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
+.calc-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.notice{font-size:11px;color:#9298a1;line-height:1.7}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+@media(max-width:650px){
+  header{align-items:flex-start;flex-direction:column}
+  .stats,.grid,.insights,.calc-columns{grid-template-columns:1fr}
+  h1{font-size:28px}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="logo">MOK<span>.</span></div>
- <nav>
-  <a href="#overview">Overview</a>
-  <a href="#nav">NAV Tracker</a>
-  <a href="#insights">Market Insight</a>
-  <a href="#calculator">DCA Calculator</a>
- </nav>
+  <div class="logo">MOK<span>.</span></div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#nav">NAV Tracker</a>
+    <a href="#insights">Market Insight</a>
+    <a href="#calculator">Investment Planning</a>
+  </nav>
 </header>
+
 <main>
+
+<!-- OVERVIEW -->
 <section id="overview">
- <div class="top">
-  <div><div class="eyebrow">INVESTMENT INTELLIGENCE</div>
-   <h1>Investment Dashboard</h1>
-   <p class="sub">Monitor funds. Understand markets. Make informed decisions.</p>
+  <div class="top">
+    <div>
+      <div class="eyebrow">INVESTMENT INTELLIGENCE</div>
+      <h1>Investment Dashboard</h1>
+      <p class="sub">Monitor funds. Understand markets. Plan investments.</p>
+    </div>
+    <span class="pill">MOK · 2026</span>
   </div>
-  <span class="pill">MOK · 2026</span>
- </div>
- <div class="stats">
-  <div class="stat"><small>Funds monitored</small><strong>04</strong><small>Sample dashboard</small></div>
-  <div class="stat"><small>Market coverage</small><strong>Global</strong><small>US · Asia · Malaysia</small></div>
-  <div class="stat"><small>Data status</small><strong>Demo</strong><small>Live integration pending</small></div>
- </div>
+
+  <div class="stats">
+    <div class="stat">
+      <small>Funds monitored</small>
+      <strong>04</strong>
+      <span class="muted">Sample dashboard</span>
+    </div>
+    <div class="stat">
+      <small>Market coverage</small>
+      <strong>Global</strong>
+      <span class="muted">US · Asia · Malaysia</span>
+    </div>
+    <div class="stat">
+      <small>Data status</small>
+      <strong>DEMO</strong>
+      <span class="muted">Live data not connected</span>
+    </div>
+  </div>
 </section>
 
+<!-- NAV TRACKER -->
 <section class="section" id="nav">
- <div class="sectionhead">
-  <div><div class="eyebrow">FUND MONITORING</div><h2>Kenanga NAV Tracker</h2></div>
-  <input id="search" placeholder="Search fund..." style="max-width:220px" oninput="filterFunds()">
- </div>
- <div class="grid" id="fundGrid">
-  <div class="fund" data-name="Kenanga Shariah Growth Opportunities Fund">
-   <span class="pill">Equity</span><h3>Kenanga Shariah Growth Opportunities Fund</h3>
-   <div class="price">1.4376</div><span class="green">+1.03% · Sample</span>
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">FUND MONITORING</div>
+      <h2>Kenanga NAV Tracker</h2>
+      <p class="sub">Illustrative NAV values for dashboard demonstration.</p>
+    </div>
+    <input id="fundSearch" type="text" placeholder="Search fund..." style="max-width:230px" oninput="filterFunds()">
   </div>
-  <div class="fund" data-name="Kenanga Shariah Growth Fund">
-   <span class="pill">Equity</span><h3>Kenanga Shariah Growth Fund</h3>
-   <div class="price">1.2839</div><span class="green">+1.11% · Sample</span>
+
+  <div class="grid" id="fundGrid">
+    <div class="fund" data-name="Kenanga Shariah Growth Opportunities Fund">
+      <span class="pill">Equity</span>
+      <h3>Kenanga Shariah Growth Opportunities Fund</h3>
+      <div class="price">1.4376</div>
+      <span class="green">+1.03% · Sample</span>
+    </div>
+
+    <div class="fund" data-name="Kenanga Shariah Growth Fund">
+      <span class="pill">Equity</span>
+      <h3>Kenanga Shariah Growth Fund</h3>
+      <div class="price">1.2839</div>
+      <span class="green">+1.11% · Sample</span>
+    </div>
+
+    <div class="fund" data-name="Kenanga Islamic Balanced Fund">
+      <span class="pill">Balanced</span>
+      <h3>Kenanga Islamic Balanced Fund</h3>
+      <div class="price">0.4442</div>
+      <span class="green">+0.61% · Sample</span>
+    </div>
+
+    <div class="fund" data-name="Kenanga Islamic Asia Pacific Total Return Fund">
+      <span class="pill">Regional Equity</span>
+      <h3>Kenanga Islamic Asia Pacific Total Return Fund</h3>
+      <div class="price">1.4298</div>
+      <span class="green">+3.97% · Sample</span>
+    </div>
   </div>
-  <div class="fund" data-name="Kenanga Islamic Balanced Fund">
-   <span class="pill">Balanced</span><h3>Kenanga Islamic Balanced Fund</h3>
-   <div class="price">0.4442</div><span class="green">+0.61% · Sample</span>
-  </div>
-  <div class="fund" data-name="Kenanga Islamic Asia Pacific Total Return Fund">
-   <span class="pill">Regional Equity</span><h3>Kenanga Islamic Asia Pacific Total Return Fund</h3>
-   <div class="price">1.4298</div><span class="green">+3.97% · Sample</span>
-  </div>
- </div>
- <p class="notice">NAV figures are illustrative sample values, not verified live prices.</p>
+  <p class="notice">Sample NAV values only. These are not verified current Kenanga NAV prices.</p>
 </section>
 
+<!-- MARKET INSIGHT -->
 <section class="section" id="insights">
- <div class="eyebrow">MARKET INTELLIGENCE</div><h2>Market Insights</h2>
- <p class="sub">Key investment themes to monitor.</p>
- <div class="insights">
-  <div class="insight"><span class="pill">UNITED STATES</span><h3>US Equity Market</h3><p class="sub">Monitor S&P 500, Nasdaq, corporate earnings, valuations and Federal Reserve policy.</p></div>
-  <div class="insight"><span class="pill">ASIA PACIFIC</span><h3>Asian Markets</h3><p class="sub">Watch China's economic growth, Japan's monetary policy and regional trade.</p></div>
-  <div class="insight"><span class="pill">MALAYSIA</span><h3>Domestic Market</h3><p class="sub">Track Bursa Malaysia, Bank Negara Malaysia, ringgit and local economic indicators.</p></div>
-  <div class="insight"><span class="pill">GLOBAL ECONOMY</span><h3>Interest Rates & Inflation</h3><p class="sub">Follow inflation, bond yields and central bank decisions for asset allocation context.</p></div>
- </div>
- <p class="notice">These are research topics, not current market reports. Verified news integration can be added later.</p>
+  <div class="eyebrow">MARKET INTELLIGENCE</div>
+  <h2>Market Insights</h2>
+  <p class="sub">Key investment themes to monitor across global markets.</p>
+
+  <div class="insights">
+    <div class="insight">
+      <span class="pill">UNITED STATES</span>
+      <h3>US Equity Market</h3>
+      <p class="sub">Monitor S&P 500, Nasdaq, corporate earnings, valuations and Federal Reserve policy.</p>
+    </div>
+    <div class="insight">
+      <span class="pill">ASIA PACIFIC</span>
+      <h3>Asian Markets</h3>
+      <p class="sub">Watch China's economic growth, Japan's monetary policy and regional trade developments.</p>
+    </div>
+    <div class="insight">
+      <span class="pill">MALAYSIA</span>
+      <h3>Domestic Market</h3>
+      <p class="sub">Track Bursa Malaysia, Bank Negara Malaysia, ringgit movements and domestic economic indicators.</p>
+    </div>
+    <div class="insight">
+      <span class="pill">GLOBAL ECONOMY</span>
+      <h3>Interest Rates & Inflation</h3>
+      <p class="sub">Follow inflation, bond yields and central bank decisions for investment context.</p>
+    </div>
+  </div>
+  <p class="notice">Research themes only. This section is not connected to live market news.</p>
 </section>
 
+<!-- INVESTMENT PLANNING -->
 <section class="section" id="calculator">
- <div class="eyebrow">INVESTMENT PLANNING</div>
- <h2>DCA & Top-Up Calculator</h2>
- <p class="sub">Compare your investment position before and after an additional purchase.</p>
- <div class="panel">
-  
-<h3>01 · Existing Investment</h3>
-<label>Existing units</label>
-<input type="number" id="oldUnits" value="25000" min="0">
-<label>Existing average cost NAV (RM)</label>
-<input type="number" id="oldCost" value="1.20" min="0" step="any">
-<label>Current NAV (RM)</label>
-<input type="number" id="currentNav" value="1.30" min="0" step="any">
+  <div class="eyebrow">INVESTMENT PLANNING</div>
+  <h2>DCA & Top-Up Calculator</h2>
+  <p class="sub">Simulate additional investment and compare your portfolio before and after top-up.</p>
 
-<h3>02 · Additional Top-Up</h3>
-<label>Top-up amount (RM)</label>
-<input type="number" id="topup" value="5000" min="0">
-<label>Purchase NAV (RM)</label>
-<input type="number" id="buyNav" value="1.30" min="0" step="any">
+  <div class="calc-columns">
+    <div class="panel">
+      <h3>01 · Existing Investment</h3>
 
-<button onclick="calculate()">Calculate Investment</button>
-</div>
+      <label>Existing units</label>
+      <input type="number" id="oldUnits" value="25000" min="0" step="any">
 
-<div class="panel">
-<h3>03 · Investment Comparison</h3>
-<div class="resultgrid">
- <div class="result"><small>Before Top-Up Value</small><strong id="beforeValue">RM0.00</strong></div>
- <div class="result"><small>Additional Units</small><strong id="addedUnits">0.0000</strong></div>
- <div class="result"><small>Total Units After Top-Up</small><strong id="totalUnits">0.0000</strong></div>
- <div class="result"><small>Total Invested Cost</small><strong id="totalCost">RM0.00</strong></div>
- <div class="result"><small>New Average Cost NAV</small><strong id="newAverage">RM0.0000</strong></div>
- <div class="result"><small>Portfolio Value After Top-Up</small><strong id="afterValue">RM0.00</strong></div>
- <div class="result"><small>Unrealised Gain / Loss</small><strong id="gainLoss">RM0.00</strong></div>
- <div class="result"><small>Return</small><strong id="returnPct">0.00%</strong></div>
-</div>
-<p class="notice" id="calcNote">Illustrative calculation only.</p>
-</div>
+      <label>Existing average cost NAV (RM)</label>
+      <input type="number" id="oldCost" value="1.20" min="0.0001" step="any">
+
+      <label>Current NAV (RM)</label>
+      <input type="number" id="currentNav" value="1.30" min="0.0001" step="any">
+
+      <hr>
+      <h3>02 · Additional Top-Up</h3>
+
+      <label>Top-up amount (RM)</label>
+      <input type="number" id="topup" value="5000" min="0" step="any">
+
+      <label>Purchase NAV for top-up (RM)</label>
+      <input type="number" id="buyNav" value="1.30" min="0.0001" step="any">
+
+      <button onclick="calculate()">Calculate Investment</button>
+    </div>
+
+    <div class="panel">
+      <h3>03 · DCA Projection</h3>
+
+      <label>Monthly DCA amount (RM)</label>
+      <input type="number" id="monthlyDca" value="500" min="0" step="any">
+
+      <label>Investment duration (months)</label>
+      <input type="number" id="dcaMonths" value="12" min="1" step="1">
+
+      <label>Assumed average purchase NAV (RM)</label>
+      <input type="number" id="dcaNav" value="1.30" min="0.0001" step="any">
+
+      <div class="resultgrid">
+        <div class="result">
+          <small>Total DCA contribution</small>
+          <strong id="dcaTotal">RM0.00</strong>
+        </div>
+        <div class="result">
+          <small>Estimated DCA units</small>
+          <strong id="dcaUnits">0.0000</strong>
+        </div>
+      </div>
+      <p class="notice">Projection assumes the same average purchase NAV throughout the selected period. Actual NAV will fluctuate.</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <h3>04 · Before & After Top-Up Comparison</h3>
+
+    <div class="resultgrid">
+      <div class="result">
+        <small>Portfolio Value Before Top-Up</small>
+        <strong id="beforeValue">RM0.00</strong>
+      </div>
+      <div class="result">
+        <small>Existing Unrealised Gain / Loss</small>
+        <strong id="beforeGain">RM0.00</strong>
+      </div>
+      <div class="result">
+        <small>Additional Units Purchased</small>
+        <strong id="addedUnits">0.0000</strong>
+      </div>
+      <div class="result">
+        <small>Total Units After Top-Up</small>
+        <strong id="totalUnits">0.0000</strong>
+      </div>
+      <div class="result">
+        <small>Total Invested Cost After Top-Up</small>
+        <strong id="totalCost">RM0.00</strong>
+      </div>
+      <div class="result">
+        <small>New Average Cost NAV</small>
+        <strong id="newAverage">0.0000</strong>
+      </div>
+      <div class="result">
+        <small>Portfolio Value After Top-Up</small>
+        <strong id="afterValue">RM0.00</strong>
+      </div>
+      <div class="result">
+        <small>Unrealised Gain / Loss After Top-Up</small>
+        <strong id="gainLoss">RM0.00</strong>
+      </div>
+      <div class="result">
+        <small>Portfolio Return After Top-Up</small>
+        <strong id="returnPct">0.00%</strong>
+      </div>
+    </div>
+
+    <p class="notice" id="calcNote">Enter your investment details and click Calculate Investment.</p>
+  </div>
 </section>
+
 </main>
 
-<footer>MOK. Investment Intelligence · For illustration purposes only.</footer>
+<footer>
+  MOK. Investment Intelligence · For illustration and educational purposes only.
+</footer>
 
 <script>
-function money(n){
- return "RM"+n.toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+function money(value) {
+  return "RM" + value.toLocaleString("en-MY", {
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
 }
-function calculate(){
- const units=Number(document.getElementById("oldUnits").value);
- const cost=Number(document.getElementById("oldCost").value);
- const nav=Number(document.getElementById("currentNav").value);
- const topup=Number(document.getElementById("topup").value);
- const buy=Number(document.getElementById("buyNav").value);
 
- if(units<0||cost<=0||nav<=0||topup<0||buy<=0||
- ![units,cost,nav,topup,buy].every(Number.isFinite)){
-  alert("Please enter valid positive values. Units and top-up may be zero.");
-  return;
- }
-
- const oldCostTotal=units*cost;
- const before=units*nav;
- const extra=topup/buy;
- const totalUnits=units+extra;
- const totalCost=oldCostTotal+topup;
- const average=totalUnits?totalCost/totalUnits:0;
- const after=totalUnits*nav;
- const profit=after-totalCost;
- const pct=totalCost?profit/totalCost*100:0;
-
- document.getElementById("beforeValue").textContent=money(before);
- document.getElementById("addedUnits").textContent=extra.toFixed(4);
- document.getElementById("totalUnits").textContent=totalUnits.toFixed(4);
- document.getElementById("totalCost").textContent=money(totalCost);
- document.getElementById("newAverage").textContent=average.toFixed(4);
- document.getElementById("afterValue").textContent=money(after);
-
- const gl=document.getElementById("gainLoss");
- gl.textContent=(profit>=0?"+":"")+money(profit);
- gl.className=profit>=0?"green":"red";
-
- const rp=document.getElementById("returnPct");
- rp.textContent=(pct>=0?"+":"")+pct.toFixed(2)+"%";
- rp.className=pct>=0?"green":"red";
-
- document.getElementById("calcNote").textContent=
- "Before and after values use Current NAV RM"+nav.toFixed(4)+
- ". New units are calculated using Purchase NAV RM"+buy.toFixed(4)+
- ". Total cost includes the existing investment cost plus top-up.";
+function setValue(id, value) {
+  document.getElementById(id).textContent = value;
 }
+
+function setGain(id, value) {
+  const element = document.getElementById(id);
+  element.textContent = (value >= 0 ? "+" : "-") + money(Math.abs(value));
+  element.className = value >= 0 ? "green" : "red";
+}
+
+function calculate() {
+  const oldUnits = Number(document.getElementById("oldUnits").value);
+  const oldCost = Number(document.getElementById("oldCost").value);
+  const currentNav = Number(document.getElementById("currentNav").value);
+  const topup = Number(document.getElementById("topup").value);
+  const buyNav = Number(document.getElementById("buyNav").value);
+
+  const monthlyDca = Number(document.getElementById("monthlyDca").value);
+  const dcaMonths = Number(document.getElementById("dcaMonths").value);
+  const dcaNav = Number(document.getElementById("dcaNav").value);
+
+  const values = [oldUnits,oldCost,currentNav,topup,buyNav,monthlyDca,dcaMonths,dcaNav];
+
+  if (!values.every(Number.isFinite) ||
+      oldUnits < 0 || oldCost <= 0 || currentNav <= 0 ||
+      topup < 0 || buyNav <= 0 || monthlyDca < 0 ||
+      dcaMonths < 1 || !Number.isInteger(dcaMonths) || dcaNav <= 0) {
+    alert("Please check your inputs. NAV must be above zero and units or investment amounts cannot be negative.");
+    return;
+  }
+
+  const existingCost = oldUnits * oldCost;
+  const beforeValue = oldUnits * currentNav;
+  const beforeGain = beforeValue - existingCost;
+
+  const additionalUnits = topup / buyNav;
+  const totalUnits = oldUnits + additionalUnits;
+  const totalCost = existingCost + topup;
+  const averageCost = totalUnits > 0 ? totalCost / totalUnits : 0;
+
+  const afterValue = totalUnits * currentNav;
+  const gainLoss = afterValue - totalCost;
+  const returnPct = totalCost > 0 ? gainLoss / totalCost * 100 : 0;
+
+  setValue("beforeValue",money(beforeValue));
+  setGain("beforeGain",beforeGain);
+  setValue("addedUnits",additionalUnits.toFixed(4));
+  setValue("totalUnits",totalUnits.toFixed(4));
+  setValue("totalCost",money(totalCost));
+  setValue("newAverage",averageCost.toFixed(4));
+  setValue("afterValue",money(afterValue));
+  setGain("gainLoss",gainLoss);
+
+  const returnElement = document.getElementById("returnPct");
+  returnElement.textContent = (returnPct >= 0 ? "+" : "") + returnPct.toFixed(2) + "%";
+  returnElement.className = returnPct >= 0 ? "green" : "red";
+
+  const dcaTotal = monthlyDca * dcaMonths;
+  const estimatedDcaUnits = dcaTotal / dcaNav;
+
+  setValue("dcaTotal",money(dcaTotal));
+  setValue("dcaUnits",estimatedDcaUnits.toFixed(4));
+
+  document.getElementById("calcNote").textContent =
+    "Valuation before and after top-up uses current NAV RM" +
+    currentNav.toFixed(4) +
+    ". Additional units are calculated using purchase NAV RM" +
+    buyNav.toFixed(4) +
+    ". Total invested cost includes existing cost plus top-up. Figures exclude fees and charges.";
+}
+
+function filterFunds() {
+  const query = document.getElementById("fundSearch").value.toLowerCase();
+  const funds = document.querySelectorAll("#fundGrid .fund");
+
+  funds.forEach(function(fund) {
+    const name = fund.getAttribute("data-name").toLowerCase();
+    fund.style.display = name.includes(query) ? "" : "none";
+  });
+}
+
 calculate();
 </script>
 </body>
 </html>
-
