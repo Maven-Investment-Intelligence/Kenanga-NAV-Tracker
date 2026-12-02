@@ -8,7 +8,8 @@
 <style>
 :root{
  --bg:#f5f6f8;--white:#fff;--ink:#20242b;--muted:#858b95;
- --line:#e8eaee;--green:#16845b;--pale:#eaf5ef;--red:#d95353;
+ --line:#e8eaee;--green:#16845b;--pale:#eaf5ef;
+ --red:#d95353;--redpale:#fceeee;--blue:#3977bd;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -19,7 +20,7 @@ header{background:white;border-bottom:1px solid var(--line);padding:18px 5%;disp
 nav{display:flex;gap:17px;flex-wrap:wrap}
 nav a{font-size:13px;color:#666;text-decoration:none}
 nav a:hover{color:var(--green)}
-main{max-width:1180px;margin:auto;padding:35px 5%}
+main{max-width:1250px;margin:auto;padding:35px 5%}
 h1{font-size:34px;letter-spacing:-1px;margin:10px 0}
 h2{font-size:22px;margin:10px 0}
 h3{font-size:16px;margin:10px 0}
@@ -29,13 +30,14 @@ p{line-height:1.6}
 .top,.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .section{margin-top:42px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
-.stat,.panel,.fund,.insight{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
+.stat,.panel,.fund,.insight,.tipcard,.eventcard{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
 .stat small{color:var(--muted)}
 .stat strong{display:block;font-size:27px;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:20px 0}
 .price{font-size:27px;font-weight:700;margin:12px 0 5px}
 .pill{display:inline-block;background:var(--pale);color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px}
-.green{color:var(--green)}.red{color:var(--red)}
+.green{color:var(--green)!important}
+.red{color:var(--red)!important}
 .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
 label{font-size:12px;font-weight:600;color:#555;display:block}
 input,select{width:100%;padding:12px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;font-size:14px;margin:7px 0 16px;color:var(--ink)}
@@ -43,11 +45,12 @@ button{background:var(--green);color:white;border:0;padding:12px 17px;border-rad
 button:hover{opacity:.85}
 button.secondary{background:#edf0f2;color:#333}
 button.danger{background:#fbecec;color:#b33}
-.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+button.small{padding:9px 12px;font-size:11px}
+.resultgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
 .result{background:#f5f7f6;border-radius:10px;padding:15px;min-width:0}
 .result small{font-size:11px;color:var(--muted)}
 .result strong{display:block;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
-.calc-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.calc-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
 .notice{font-size:11px;color:#9298a1;line-height:1.7}
 hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -60,11 +63,31 @@ canvas{display:block;width:100%;height:310px;background:white;border:1px solid v
 .legend span{font-size:11px;color:#666;display:flex;align-items:center;gap:5px}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.sparkline{width:100%;height:65px;display:block;margin:12px 0 5px}
+.fundchange{font-size:12px;font-weight:700}
+.tipcard{background:linear-gradient(120deg,#fff,#f0f7f3);border-color:#dcece2;display:flex;gap:20px;align-items:center;margin:22px 0}
+.tipicon{width:48px;height:48px;flex-shrink:0;border-radius:14px;background:#e4f3e9;color:var(--green);display:grid;place-items:center;font-size:23px}
+.tiptext{flex:1}
+.tiptext h3{margin:5px 0}
+.tiptext p{margin:4px 0}
+.eventcard{display:flex;flex-direction:column;gap:8px}
+.eventcard .eventbody{flex:1}
+.eventtag{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--green)}
+.eventcard button{align-self:flex-start;margin-top:8px}
+.pdf-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
 footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
-@media(max-width:700px){
+@media(max-width:800px){
  header{position:static;align-items:flex-start;flex-direction:column}
- .stats,.grid,.insights,.calc-columns{grid-template-columns:1fr}
+ .stats,.grid,.insights,.calc-layout{grid-template-columns:1fr}
+ .resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  h1{font-size:28px}
+}
+@media print{
+ body{background:#fff}
+ header,footer,button,.notice,.eyebrow{display:none!important}
+ main{max-width:none;padding:0}
+ .section{margin-top:15px}
+ .panel,.stat,.result{break-inside:avoid}
 }
 </style>
 </head>
@@ -77,7 +100,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   <a href="#nav">NAV Tracker</a>
   <a href="#tracking">Fund Tracking</a>
   <a href="#insights">Market Insight</a>
-  <a href="#calculator">DCA Calculator</a>
+  <a href="#calculator">Ringgit Cost Averaging</a>
   <a href="#navmanager">NAV Manager</a>
  </nav>
 </header>
@@ -93,6 +116,17 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   </div>
   <span class="pill">MOK · 2026</span>
  </div>
+
+ <div class="tipcard">
+  <div class="tipicon">✦</div>
+  <div class="tiptext">
+   <div class="eyebrow">DAILY INVESTMENT EDUCATION</div>
+   <h3 id="dailyTipTitle">Daily Investment Tip</h3>
+   <p class="sub" id="dailyTipText">Loading today's investment tip...</p>
+   <span class="notice" id="dailyTipCategory"></span>
+  </div>
+ </div>
+
  <div class="stats">
   <div class="stat">
    <small>Funds monitored</small>
@@ -117,12 +151,12 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   <div>
    <div class="eyebrow">FUND MONITORING</div>
    <h2>Fund NAV Tracker</h2>
-   <p class="sub">Automatically updated from the NAV database.</p>
+   <p class="sub">NAV movement and historical trend for each fund.</p>
   </div>
   <input id="fundSearch" placeholder="Search fund..." style="max-width:230px" oninput="renderFunds()">
  </div>
  <div class="grid" id="fundGrid"></div>
- <p class="notice">NAV is retrieved from the GitHub NAV database. Scheduled updates depend on official NAV publication and the automation schedule.</p>
+ <p class="notice">Green indicates an increase and red indicates a decrease compared with the previous available NAV record. NAV updates depend on official publication and the automation schedule.</p>
 </section>
 
 <section class="section" id="tracking">
@@ -156,88 +190,119 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 
 <section class="section" id="insights">
  <div class="eyebrow">MARKET INTELLIGENCE</div>
- <h2>Market Insights</h2>
- <p class="sub">Key investment themes to monitor across global markets.</p>
+ <h2>Major Market Event Highlights</h2>
+ <p class="sub">Important market themes, why they matter and client-ready explanations.</p>
+
  <div class="insights">
-  <div class="insight">
-   <span class="pill">UNITED STATES</span>
-   <h3>US Equity Market</h3>
-   <p class="sub">Monitor S&P 500, Nasdaq, corporate earnings, valuations and Federal Reserve policy.</p>
+  <div class="eventcard">
+   <div class="eventtag">UNITED STATES · MONETARY POLICY</div>
+   <div class="eventbody">
+    <h3>Federal Reserve & Interest Rates</h3>
+    <p class="sub">US interest-rate decisions can influence bond yields, equity valuations, the US dollar and global capital flows. Markets may react to both the decision and the Fed's future guidance.</p>
+   </div>
+   <button class="small" onclick="copyInsight('fed')">Copy for Client</button>
   </div>
-  <div class="insight">
-   <span class="pill">ASIA PACIFIC</span>
-   <h3>Asian Markets</h3>
-   <p class="sub">Watch China's economic growth, Japan's monetary policy and regional trade developments.</p>
+
+  <div class="eventcard">
+   <div class="eventtag">GLOBAL · TECHNOLOGY</div>
+   <div class="eventbody">
+    <h3>AI & Semiconductor Investment Cycle</h3>
+    <p class="sub">Demand for AI infrastructure, chips and data centres can create opportunities for semiconductor companies. Investors should also monitor valuations, earnings and capital spending.</p>
+   </div>
+   <button class="small" onclick="copyInsight('ai')">Copy for Client</button>
   </div>
-  <div class="insight">
-   <span class="pill">MALAYSIA</span>
-   <h3>Domestic Market</h3>
-   <p class="sub">Track Bursa Malaysia, Bank Negara Malaysia, ringgit movements and domestic economic indicators.</p>
+
+  <div class="eventcard">
+   <div class="eventtag">ASIA · CHINA ECONOMY</div>
+   <div class="eventbody">
+    <h3>China's Economic Recovery</h3>
+    <p class="sub">China's consumption, property sector, industrial activity and policy support can affect regional markets and companies with exposure to Chinese demand.</p>
+   </div>
+   <button class="small" onclick="copyInsight('china')">Copy for Client</button>
   </div>
-  <div class="insight">
-   <span class="pill">GLOBAL ECONOMY</span>
-   <h3>Interest Rates & Inflation</h3>
-   <p class="sub">Follow inflation, bond yields and central bank decisions for investment context.</p>
+
+  <div class="eventcard">
+   <div class="eventtag">MALAYSIA · DOMESTIC ECONOMY</div>
+   <div class="eventbody">
+    <h3>Ringgit, Inflation & Bank Negara</h3>
+    <p class="sub">Currency movements, inflation and Bank Negara Malaysia's policy decisions can influence local borrowing costs, consumer spending and investment sentiment.</p>
+   </div>
+   <button class="small" onclick="copyInsight('my')">Copy for Client</button>
+  </div>
+
+  <div class="eventcard">
+   <div class="eventtag">GLOBAL · BONDS & FIXED INCOME</div>
+   <div class="eventbody">
+    <h3>Bond Yields & Credit Conditions</h3>
+    <p class="sub">Changes in government bond yields and credit spreads can affect bond prices, financing costs and the relative attractiveness of income-focused investments.</p>
+   </div>
+   <button class="small" onclick="copyInsight('bonds')">Copy for Client</button>
+  </div>
+
+  <div class="eventcard">
+   <div class="eventtag">GLOBAL · ENERGY & GEOPOLITICS</div>
+   <div class="eventbody">
+    <h3>Oil Prices & Geopolitical Risks</h3>
+    <p class="sub">Energy prices and geopolitical developments can influence inflation expectations, company costs and market volatility. The impact may differ across countries and sectors.</p>
+   </div>
+   <button class="small" onclick="copyInsight('oil')">Copy for Client</button>
   </div>
  </div>
- <p class="notice">Research themes only. This section is not connected to live market news.</p>
+ <p class="notice">These are key developments to monitor, not verified breaking-news headlines. Review current market data before presenting any event as a latest update. Educational information only, not a recommendation to buy or sell.</p>
 </section>
 
 <section class="section" id="calculator">
  <div class="eyebrow">INVESTMENT PLANNING</div>
- <h2>DCA & Top-Up Calculator</h2>
- <p class="sub">Choose a fund. Load its latest NAV. Enter your investment amount.</p>
- <div class="calc-columns">
+ <h2>Ringgit Cost Averaging</h2>
+ <p class="sub">Calculate how an additional investment changes your total units, average cost and portfolio position.</p>
+
+ <div class="calc-layout">
   <div class="panel">
-   <h3>01 · Select Investment Fund</h3>
+   <h3>01 · Investment Details</h3>
    <label>Kenanga / Nomura fund</label>
    <select id="dcaFund" onchange="selectDcaFund()"></select>
+
    <label>Current NAV (RM)</label>
    <input type="number" id="currentNav" min="0" step="any" placeholder="NAV will load automatically">
    <p class="notice" id="navSource">Select a fund to load its latest NAV.</p>
+
    <hr>
    <h3>02 · Existing Investment</h3>
    <label>Existing units</label>
    <input type="number" id="oldUnits" value="25000" min="0" step="any">
    <label>Existing average cost NAV (RM)</label>
    <input type="number" id="oldCost" value="1.20" min="0" step="any">
-   <h3>03 · Additional Top-Up</h3>
+
+   <hr>
+   <h3>03 · Additional Investment</h3>
    <label>Top-up amount (RM)</label>
    <input type="number" id="topup" value="5000" min="0" step="any">
    <label>Purchase NAV (RM)</label>
    <input type="number" id="buyNav" min="0" step="any" placeholder="Defaults to current NAV">
    <button onclick="calculate()">Calculate Investment</button>
   </div>
+
   <div class="panel">
-   <h3>04 · DCA Projection</h3>
-   <label>Monthly DCA amount (RM)</label>
-   <input type="number" id="monthlyDca" value="500" min="0" step="any">
-   <label>Investment duration (months)</label>
-   <input type="number" id="dcaMonths" value="12" min="1" step="1">
-   <label>Assumed average purchase NAV (RM)</label>
-   <input type="number" id="dcaNav" min="0" step="any" placeholder="Defaults to current NAV">
+   <h3>04 · Investment Calculation</h3>
    <div class="resultgrid">
-    <div class="result"><small>Total DCA contribution</small><strong id="dcaTotal">RM0.00</strong></div>
-    <div class="result"><small>Estimated DCA units</small><strong id="dcaUnits">0.0000</strong></div>
+    <div class="result"><small>Portfolio Value Before Top-Up</small><strong id="beforeValue">RM0.00</strong></div>
+    <div class="result"><small>Existing Unrealised Gain / Loss</small><strong id="beforeGain">RM0.00</strong></div>
+    <div class="result"><small>Additional Units Purchased</small><strong id="addedUnits">0.0000</strong></div>
+    <div class="result"><small>Total Units After Top-Up</small><strong id="totalUnits">0.0000</strong></div>
+    <div class="result"><small>Total Invested Cost</small><strong id="totalCost">RM0.00</strong></div>
+    <div class="result"><small>New Average Cost NAV</small><strong id="newAverage">0.0000</strong></div>
+    <div class="result"><small>Portfolio Value After Top-Up</small><strong id="afterValue">RM0.00</strong></div>
+    <div class="result"><small>Unrealised Gain / Loss After Top-Up</small><strong id="gainLoss">RM0.00</strong></div>
+    <div class="result"><small>Portfolio Return After Top-Up</small><strong id="returnPct">0.00%</strong></div>
    </div>
-   <p class="notice">Projection assumes the same average purchase NAV throughout the selected period. Actual NAV will fluctuate.</p>
+   <p class="notice" id="calcNote">Select a fund and enter your investment details to begin.</p>
   </div>
  </div>
- <div class="panel" style="margin-top:18px">
-  <h3>05 · Before & After Top-Up Comparison</h3>
-  <div class="resultgrid">
-   <div class="result"><small>Portfolio Value Before Top-Up</small><strong id="beforeValue">RM0.00</strong></div>
-   <div class="result"><small>Existing Unrealised Gain / Loss</small><strong id="beforeGain">RM0.00</strong></div>
-   <div class="result"><small>Additional Units Purchased</small><strong id="addedUnits">0.0000</strong></div>
-   <div class="result"><small>Total Units After Top-Up</small><strong id="totalUnits">0.0000</strong></div>
-   <div class="result"><small>Total Invested Cost</small><strong id="totalCost">RM0.00</strong></div>
-   <div class="result"><small>New Average Cost NAV</small><strong id="newAverage">0.0000</strong></div>
-   <div class="result"><small>Portfolio Value After Top-Up</small><strong id="afterValue">RM0.00</strong></div>
-   <div class="result"><small>Unrealised Gain / Loss After Top-Up</small><strong id="gainLoss">RM0.00</strong></div>
-   <div class="result"><small>Portfolio Return After Top-Up</small><strong id="returnPct">0.00%</strong></div>
-  </div>
-  <p class="notice" id="calcNote">Select a fund and enter your investment details to begin.</p>
+
+ <div class="pdf-actions">
+  <button onclick="downloadRcaPDF()">Download PDF</button>
  </div>
+ <p class="notice">Calculation is for illustration only. It assumes the purchase NAV entered and excludes fees, charges and distributions. Actual investment values fluctuate with NAV.</p>
 </section>
 
 <section class="section" id="navmanager">
@@ -255,6 +320,7 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   <button onclick="saveNav()">Save NAV Record</button>
   <p class="notice">Manual records are stored in this browser. Automatic NAV records are retrieved from GitHub.</p>
  </div>
+
  <div class="panel" style="margin-top:18px">
   <div class="sectionhead">
    <h3>Fund NAV Database</h3>
@@ -295,6 +361,47 @@ const colors = [
 const STORAGE_KEY = "mokInvestmentV4Data";
 const NAV_URL = "./nav-data.json";
 
+const dailyTips = [
+ {category:"INVESTMENT FUNDAMENTALS",title:"Start with a clear investment goal",text:"Before investing, identify what the money is for and when you may need it. Your time horizon helps determine how much investment risk may be appropriate."},
+ {category:"RISK MANAGEMENT",title:"Diversification matters",text:"Spreading investments across different assets, sectors and regions can help reduce concentration risk. Diversification does not eliminate market risk."},
+ {category:"LONG-TERM INVESTING",title:"Time in the market",text:"Long-term investing gives your portfolio more time to participate in market growth. Avoid making decisions based only on short-term market movements."},
+ {category:"COMPOUNDING",title:"Let compounding work",text:"Compounding happens when returns are reinvested and may generate further returns over time. Consistency and time are important ingredients."},
+ {category:"MARKET VOLATILITY",title:"Volatility is part of investing",text:"Markets move up and down. A temporary decline does not automatically mean an investment strategy has failed. Review your goals and risk tolerance before acting."},
+ {category:"RINGGIT COST AVERAGING",title:"Consistency over timing",text:"Investing a fixed amount regularly means you may buy more units when prices are lower and fewer when prices are higher. It does not guarantee profit or prevent losses."},
+ {category:"INVESTOR BEHAVIOUR",title:"Avoid emotional decisions",text:"Fear and excitement can lead to impulsive decisions. A written investment plan can help you stay focused when markets become uncertain."},
+ {category:"SHARIAH INVESTING",title:"Understand the fund mandate",text:"Shariah-compliant funds follow defined screening and oversight processes. Understand the fund's investment objective, screening approach and risk profile."},
+ {category:"FUND KNOWLEDGE",title:"NAV is not the whole story",text:"A lower NAV does not automatically mean a fund is cheaper or better value. Review performance, fees, portfolio holdings and investment objectives."},
+ {category:"RISK MANAGEMENT",title:"Know your risk tolerance",text:"Your ability and willingness to accept losses are both important. Choose investments that match your financial situation and investment horizon."},
+ {category:"INVESTMENT FUNDAMENTALS",title:"Read the fund factsheet",text:"A fund factsheet can help you understand its objective, benchmark, asset allocation, performance and key risks. Read it before making an investment decision."},
+ {category:"LONG-TERM INVESTING",title:"Review, don't overreact",text:"Periodic portfolio reviews help you check whether your investments remain aligned with your goals. Frequent unnecessary changes can distract from your long-term plan."},
+ {category:"COMPOUNDING",title:"Reinvestment can make a difference",text:"When distributions are reinvested, they may contribute to future growth. Actual results depend on market performance and the fund's distribution policy."},
+ {category:"MARKET VOLATILITY",title:"A market correction is not a forecast",text:"Short-term market declines are difficult to predict. Avoid assuming that every decline will continue or that every rebound will last."},
+ {category:"RISK MANAGEMENT",title:"Don't put all your eggs in one basket",text:"Concentrating too much money in one company, sector or market can increase portfolio risk. Consider whether your investments are sufficiently diversified."},
+ {category:"INVESTOR BEHAVIOUR",title:"Separate facts from headlines",text:"A dramatic headline may not tell the full story. Look at reliable sources, the underlying data and how an event affects your actual investments."},
+ {category:"FUND KNOWLEDGE",title:"Past performance has limits",text:"Historical returns show what happened in the past, not what will happen next. Always consider risk, investment objective and your own time horizon."},
+ {category:"INVESTMENT FUNDAMENTALS",title:"Keep emergency savings separate",text:"Money needed for emergencies or near-term expenses may not be suitable for volatile investments. Plan your cash reserves before investing."},
+ {category:"SHARIAH INVESTING",title:"Understand your exposure",text:"Shariah-compliant funds can still have exposure to equities, currencies and global markets. Shariah compliance does not remove investment risk."},
+ {category:"RINGGIT COST AVERAGING",title:"Regular investing needs discipline",text:"A regular investment plan can help build consistency. Make sure the contribution amount is affordable and appropriate for your financial commitments."},
+ {category:"MARKET VOLATILITY",title:"Different assets react differently",text:"Equities, bonds and money market instruments may respond differently to interest rates, inflation and economic conditions. Asset allocation matters."},
+ {category:"RISK MANAGEMENT",title:"Understand liquidity",text:"Check how and when you can redeem an investment, including settlement periods and any applicable charges. Liquidity needs differ from one investor to another."},
+ {category:"FUND KNOWLEDGE",title:"Check fees and charges",text:"Fees and charges affect the amount invested and your overall returns. Review the fund documents to understand the costs involved."},
+ {category:"LONG-TERM INVESTING",title:"Small steps can build a habit",text:"An affordable and consistent investment contribution may help you build a long-term habit. Avoid committing money you may need for essential expenses."},
+ {category:"INVESTMENT FUNDAMENTALS",title:"Match investments to your timeline",text:"Money needed soon may require a different approach from money intended for long-term goals. Your investment horizon should influence your risk exposure."},
+ {category:"INVESTOR BEHAVIOUR",title:"Don't chase yesterday's winner",text:"A fund that performed strongly in the past may not repeat that performance. Understand why it performed well and whether the reasons remain relevant."},
+ {category:"MARKET INTELLIGENCE",title:"Interest rates influence markets",text:"Interest-rate changes can affect borrowing costs, bond prices, currency movements and equity valuations. The impact varies across sectors and asset classes."},
+ {category:"FUND KNOWLEDGE",title:"Compare like with like",text:"When comparing funds, consider their objectives, risk levels, benchmarks and investment periods. Comparing unrelated funds can lead to misleading conclusions."},
+ {category:"RISK MANAGEMENT",title:"Review your concentration risk",text:"A portfolio may hold several funds but still be concentrated in similar sectors or companies. Look beyond the number of funds you own."},
+ {category:"LONG-TERM INVESTING",title:"Patience is part of the process",text:"Investment outcomes are uncertain and rarely move in a straight line. A clear plan and regular reviews can help keep decisions disciplined."}
+];
+
+function showDailyTip(){
+ const index=Math.floor(Date.now()/86400000)%dailyTips.length;
+ const tip=dailyTips[index];
+ document.getElementById("dailyTipTitle").textContent=tip.title;
+ document.getElementById("dailyTipText").textContent=tip.text;
+ document.getElementById("dailyTipCategory").textContent=tip.category+" · DAILY EDUCATION";
+}
+
 function loadDB(){
  try{
   const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
@@ -305,6 +412,7 @@ function loadDB(){
 let db=loadDB();
 let remoteDB={};
 let remoteMeta={status:"LOADING",updatedAt:null,source:null,errors:[]};
+let lastCalculation=null;
 
 function saveDB(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
@@ -315,14 +423,12 @@ function getRecords(id){
  const remote=Array.isArray(remoteDB[id])?remoteDB[id]:[];
  const merged=new Map();
 
- // Add manual records first.
  local.forEach(r=>{
   if(r && r.date && Number(r.nav)>0){
    merged.set(r.date,{date:r.date,nav:Number(r.nav),recordSource:"Manual"});
   }
  });
 
- // Official automatic record takes priority for matching dates.
  remote.forEach(r=>{
   if(r && r.date && Number(r.nav)>0){
    merged.set(r.date,{date:r.date,nav:Number(r.nav),recordSource:"Automatic"});
@@ -373,7 +479,6 @@ async function loadRemoteNAV(){
    source:payload.source||null,
    errors:Array.isArray(payload.errors)?payload.errors:[]
   };
-
  }catch(error){
   console.error("NAV database connection failed:",error);
   remoteMeta={status:"OFFLINE",updatedAt:null,source:null,errors:[error.message]};
@@ -401,6 +506,23 @@ function populateFundSelects(){
  document.getElementById("fundCount").textContent=funds.length;
 }
 
+function sparkline(records,color){
+ if(records.length<2) return '<div class="notice">Waiting for more NAV records to display trend graph.</div>';
+
+ const values=records.map(r=>Number(r.nav));
+ const min=Math.min(...values),max=Math.max(...values);
+ const range=max-min||1;
+ const points=values.map((v,i)=>{
+  const x=4+i/(values.length-1)*192;
+  const y=49-((v-min)/range)*39;
+  return x.toFixed(1)+","+y.toFixed(1);
+ }).join(" ");
+
+ return '<svg class="sparkline" viewBox="0 0 200 55" preserveAspectRatio="none">'+
+  '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '</svg>';
+}
+
 function renderFunds(){
  const query=document.getElementById("fundSearch").value.toLowerCase();
  const grid=document.getElementById("fundGrid");
@@ -408,17 +530,30 @@ function renderFunds(){
 
  funds.filter(f=>f.name.toLowerCase().includes(query)||f.group.toLowerCase().includes(query))
  .forEach(f=>{
-  const latest=latestRecord(f.id);
-  const count=getRecords(f.id).length;
+  const records=getRecords(f.id);
+  const latest=records.length?records[records.length-1]:null;
+  const previous=records.length>1?records[records.length-2]:null;
+  const count=records.length;
+
+  let change=null;
+  let color="#858b95";
+  let changeText="No previous NAV";
+  if(latest&&previous){
+   change=(Number(latest.nav)/Number(previous.nav)-1)*100;
+   color=change>=0?"#16845b":"#d95353";
+   changeText=(change>=0?"+":"")+change.toFixed(2)+"% vs previous NAV";
+  }
+
   const div=document.createElement("div");
   div.className="fund";
-  const source=latest?latest.recordSource:"No data";
   div.innerHTML=
    '<span class="pill">'+f.group+'</span>'+
    '<h3>'+f.name+'</h3>'+
    '<div class="price">'+(latest?Number(latest.nav).toFixed(4):"—")+'</div>'+
    '<span class="muted">'+(latest?"NAV date: "+latest.date:"NAV not available")+'</span>'+
-   '<p class="notice">'+count+' historical record(s) · '+source+'</p>';
+   sparkline(records,color)+
+   '<div class="fundchange" style="color:'+color+'">'+changeText+'</div>'+
+   '<p class="notice">'+count+' historical record(s) · '+(latest?latest.recordSource:"No data")+'</p>';
   grid.appendChild(div);
  });
 
@@ -430,18 +565,15 @@ function selectDcaFund(){
  const latest=latestRecord(id);
  const navInput=document.getElementById("currentNav");
  const buyInput=document.getElementById("buyNav");
- const dcaInput=document.getElementById("dcaNav");
  const source=document.getElementById("navSource");
 
  if(latest){
   navInput.value=Number(latest.nav);
   buyInput.value=Number(latest.nav);
-  dcaInput.value=Number(latest.nav);
   source.textContent="Loaded "+latest.recordSource+" NAV: RM"+Number(latest.nav).toFixed(4)+" · "+latest.date;
  }else{
   navInput.value="";
   buyInput.value="";
-  dcaInput.value="";
   source.textContent="No NAV available for this fund yet. Add a record in NAV Manager.";
  }
  calculate();
@@ -502,12 +634,14 @@ function renderHistory(){
 
  records.forEach((r,i)=>{
   let change="—";
+  let cls="";
   if(i>0){
    const pct=(Number(r.nav)/Number(records[i-1].nav)-1)*100;
    change=(pct>=0?"+":"")+pct.toFixed(2)+"%";
+   cls=pct>=0?"green":"red";
   }
   const tr=document.createElement("tr");
-  tr.innerHTML='<td>'+r.date+'</td><td>'+Number(r.nav).toFixed(4)+'</td><td>'+change+'</td>';
+  tr.innerHTML='<td>'+r.date+'</td><td>'+Number(r.nav).toFixed(4)+'</td><td class="'+cls+'">'+change+'</td>';
   body.appendChild(tr);
  });
 }
@@ -517,22 +651,16 @@ function calculate(){
  const oldCost=Number(document.getElementById("oldCost").value);
  const currentNav=Number(document.getElementById("currentNav").value);
  const topup=Number(document.getElementById("topup").value);
-
  let buyNav=Number(document.getElementById("buyNav").value);
- let dcaNav=Number(document.getElementById("dcaNav").value);
-
- const monthlyDca=Number(document.getElementById("monthlyDca").value);
- const months=Number(document.getElementById("dcaMonths").value);
 
  if(!document.getElementById("buyNav").value) buyNav=currentNav;
- if(!document.getElementById("dcaNav").value) dcaNav=currentNav;
 
- const vals=[oldUnits,oldCost,currentNav,topup,buyNav,dcaNav,monthlyDca,months];
+ const vals=[oldUnits,oldCost,currentNav,topup,buyNav];
 
  if(!vals.every(Number.isFinite)||oldUnits<0||oldCost<=0||
- currentNav<=0||topup<0||buyNav<=0||dcaNav<=0||
- monthlyDca<0||months<1||!Number.isInteger(months)){
+ currentNav<=0||topup<0||buyNav<=0){
   document.getElementById("calcNote").textContent="Enter valid investment details and a current NAV above zero to calculate.";
+  lastCalculation=null;
   return;
  }
 
@@ -560,9 +688,14 @@ function calculate(){
  rp.textContent=(returnPct>=0?"+":"")+returnPct.toFixed(2)+"%";
  rp.className=returnPct>=0?"green":"red";
 
- const dcaTotal=monthlyDca*months;
- document.getElementById("dcaTotal").textContent=money(dcaTotal);
- document.getElementById("dcaUnits").textContent=(dcaTotal/dcaNav).toFixed(4);
+ const fund=funds.find(f=>f.id===document.getElementById("dcaFund").value);
+ lastCalculation={
+  fund:fund?fund.name:"Selected fund",
+  date:new Date().toLocaleDateString("en-MY"),
+  oldUnits,oldCost,currentNav,topup,buyNav,
+  beforeValue,beforeGain,additionalUnits,totalUnits,totalCost,
+  average,afterValue,gain,returnPct
+ };
 
  document.getElementById("calcNote").textContent=
  "Valuation before and after top-up uses current NAV RM"+
@@ -694,14 +827,100 @@ function renderAll(){
 }
 
 async function refreshDashboard(){
- const buttonText="Refresh Data";
  await loadRemoteNAV();
  renderAll();
  selectDcaFund();
 }
 
+const clientInsights={
+ fed:"Market Update: US interest-rate decisions remain an important factor for global investments. Changes in rates can influence bond yields, equity valuations and currency movements. Investors should focus on their investment objectives and avoid reacting emotionally to short-term market movements.",
+ ai:"Market Update: Artificial intelligence and semiconductor demand continue to be important themes for global technology markets. While the sector may offer growth opportunities, valuations and earnings expectations can also create volatility. Diversification and risk management remain important.",
+ china:"Market Update: China's economic activity can influence regional markets through trade, manufacturing and consumer demand. Investors should monitor economic indicators and policy developments while maintaining a diversified investment approach.",
+ my:"Market Update: Ringgit movements, inflation and domestic interest-rate policy can influence Malaysia's economy and investment markets. Different sectors may respond differently, so portfolio decisions should remain aligned with individual goals and risk tolerance.",
+ bonds:"Market Update: Bond yields and credit conditions are important indicators for fixed-income markets. Changes in yields can affect bond prices and financing costs. Investors should understand the duration and credit risks within their portfolios.",
+ oil:"Market Update: Energy prices and geopolitical developments can influence inflation, company costs and market sentiment. Their effects vary across countries and industries, making diversification and a long-term perspective important."
+};
+
+async function copyText(text){
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=text;
+   area.style.position="fixed";
+   area.style.opacity="0";
+   document.body.appendChild(area);
+   area.select();
+   document.execCommand("copy");
+   area.remove();
+  }
+  alert("Copied! Ready to share with your client.");
+ }catch(e){
+  alert("Unable to copy automatically. Please try again.");
+ }
+}
+
+function copyInsight(key){
+ copyText(clientInsights[key]);
+}
+
+function downloadRcaPDF(){
+ calculate();
+ if(!lastCalculation){
+  alert("Please complete the calculation first.");
+  return;
+ }
+
+ const d=lastCalculation;
+ const rows=[
+  ["Fund",d.fund],
+  ["Calculation date",d.date],
+  ["Existing units",d.oldUnits.toLocaleString("en-MY",{maximumFractionDigits:4})],
+  ["Existing average cost NAV",d.oldCost.toFixed(4)],
+  ["Current NAV",d.currentNav.toFixed(4)],
+  ["Additional investment",money(d.topup)],
+  ["Purchase NAV",d.buyNav.toFixed(4)],
+  ["Portfolio value before top-up",money(d.beforeValue)],
+  ["Unrealised gain / loss before top-up",money(d.beforeGain)],
+  ["Additional units purchased",d.additionalUnits.toFixed(4)],
+  ["Total units after top-up",d.totalUnits.toFixed(4)],
+  ["Total invested cost",money(d.totalCost)],
+  ["New average cost NAV",d.average.toFixed(4)],
+  ["Portfolio value after top-up",money(d.afterValue)],
+  ["Unrealised gain / loss after top-up",money(d.gain)],
+  ["Portfolio return after top-up",d.returnPct.toFixed(2)+"%"]
+ ];
+
+ const w=window.open("","_blank");
+ if(!w){
+  alert("Please allow pop-ups for this website to generate your PDF.");
+  return;
+ }
+
+ const table=rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>").join("");
+ w.document.write(`<!DOCTYPE html><html><head><title>Ringgit Cost Averaging - MOK</title>
+ <style>
+ body{font-family:Arial,sans-serif;color:#20242b;padding:35px}
+ h1{font-size:24px;margin-bottom:5px}
+ .sub{color:#777;font-size:12px;margin-bottom:25px}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ td{padding:12px;border-bottom:1px solid #e8eaee}
+ td:last-child{text-align:right;font-weight:bold}
+ .foot{margin-top:25px;font-size:10px;color:#888;line-height:1.6}
+ </style></head><body>
+ <h1>MOK. | Ringgit Cost Averaging</h1>
+ <div class="sub">Investment calculation summary · ${d.date}</div>
+ <table>${table}</table>
+ <div class="foot">For illustration and educational purposes only. This calculation excludes fees and charges. Actual investment values fluctuate with NAV. Past performance is not indicative of future results.</div>
+ <script>window.onload=function(){window.print();}<\/script>
+ </body></html>`);
+ w.document.close();
+}
+
 async function init(){
  populateFundSelects();
+ showDailyTip();
  document.getElementById("navDate").value=new Date().toISOString().slice(0,10);
 
  await loadRemoteNAV();
