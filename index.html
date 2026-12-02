@@ -12,16 +12,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--ink);
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-}
-header{
- background:white;border-bottom:1px solid var(--line);
- padding:18px 5%;display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:15px;
- position:sticky;top:0;z-index:10;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--line);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;position:sticky;top:0;z-index:10}
 .logo{font-size:23px;font-weight:800;letter-spacing:1px}
 .logo span{color:var(--green)}
 nav{display:flex;gap:17px;flex-wrap:wrap}
@@ -34,36 +26,20 @@ h3{font-size:16px;margin:10px 0}
 p{line-height:1.6}
 .eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:700}
 .sub,.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.top,.sectionhead{
- display:flex;justify-content:space-between;align-items:center;
- gap:15px;flex-wrap:wrap;
-}
+.top,.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .section{margin-top:42px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
-.stat,.panel,.fund,.insight{
- background:white;border:1px solid var(--line);
- border-radius:15px;padding:20px;
-}
+.stat,.panel,.fund,.insight{background:white;border:1px solid var(--line);border-radius:15px;padding:20px}
 .stat small{color:var(--muted)}
 .stat strong{display:block;font-size:27px;margin:10px 0}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:20px 0}
 .price{font-size:27px;font-weight:700;margin:12px 0 5px}
-.pill{
- display:inline-block;background:var(--pale);color:var(--green);
- padding:6px 10px;border-radius:20px;font-size:11px;
-}
+.pill{display:inline-block;background:var(--pale);color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px}
 .green{color:var(--green)}.red{color:var(--red)}
 .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
 label{font-size:12px;font-weight:600;color:#555;display:block}
-input,select{
- width:100%;padding:12px;border:1px solid var(--line);
- background:#fafbfc;border-radius:8px;font-size:14px;
- margin:7px 0 16px;color:var(--ink);
-}
-button{
- background:var(--green);color:white;border:0;padding:12px 17px;
- border-radius:9px;font-weight:700;cursor:pointer;
-}
+input,select{width:100%;padding:12px;border:1px solid var(--line);background:#fafbfc;border-radius:8px;font-size:14px;margin:7px 0 16px;color:var(--ink)}
+button{background:var(--green);color:white;border:0;padding:12px 17px;border-radius:9px;font-weight:700;cursor:pointer}
 button:hover{opacity:.85}
 button.secondary{background:#edf0f2;color:#333}
 button.danger{background:#fbecec;color:#b33}
@@ -78,10 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
 .tablewrap{overflow-x:auto}
-canvas{
- display:block;width:100%;height:310px;background:white;
- border:1px solid var(--line);border-radius:12px;
-}
+canvas{display:block;width:100%;height:310px;background:white;border:1px solid var(--line);border-radius:12px}
 .chartbox{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:18px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
 .legend span{font-size:11px;color:#666;display:flex;align-items:center;gap:5px}
@@ -111,7 +84,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 
 <main>
 
-<!-- OVERVIEW -->
 <section id="overview">
  <div class="top">
   <div>
@@ -134,32 +106,29 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   </div>
   <div class="stat">
    <small>NAV data status</small>
-   <strong id="dataStatus">MANUAL</strong>
-   <span class="muted">Update NAV in NAV Manager</span>
+   <strong id="dataStatus">LOADING</strong>
+   <span class="muted" id="dataStatusNote">Connecting to NAV database...</span>
   </div>
  </div>
 </section>
 
-<!-- NAV TRACKER -->
 <section class="section" id="nav">
  <div class="sectionhead">
   <div>
    <div class="eyebrow">FUND MONITORING</div>
    <h2>Fund NAV Tracker</h2>
-   <p class="sub">Search and monitor your selected funds.</p>
+   <p class="sub">Automatically updated from the NAV database.</p>
   </div>
   <input id="fundSearch" placeholder="Search fund..." style="max-width:230px" oninput="renderFunds()">
  </div>
  <div class="grid" id="fundGrid"></div>
- <p class="notice">NAV values are stored in this browser after you update them. They are not automatically connected to Kenanga or Nomura.</p>
+ <p class="notice">NAV is retrieved from the GitHub NAV database. Scheduled updates depend on official NAV publication and the automation schedule.</p>
 </section>
 
-<!-- FUND TRACKING -->
 <section class="section" id="tracking">
  <div class="eyebrow">PERFORMANCE MONITORING</div>
  <h2>Fund Performance Tracking</h2>
  <p class="sub">Track historical NAV records and compare fund performance.</p>
-
  <div class="chartbox">
   <div class="sectionhead">
    <div>
@@ -170,9 +139,8 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
   </div>
   <canvas id="performanceChart" width="1000" height="360"></canvas>
   <div id="chartLegend" class="legend"></div>
-  <p class="notice">Only funds with at least two recorded NAV observations will appear. Indexed performance compares percentage movement from each fund's first recorded observation. It is not a calendar-period return unless your records cover that period.</p>
+  <p class="notice">Only funds with at least two recorded NAV observations will appear. Indexed performance compares percentage movement from each fund's first recorded observation.</p>
  </div>
-
  <div class="panel" style="margin-top:18px">
   <h3>Individual Fund NAV History</h3>
   <label>Select fund</label>
@@ -186,7 +154,6 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
  </div>
 </section>
 
-<!-- MARKET INSIGHT -->
 <section class="section" id="insights">
  <div class="eyebrow">MARKET INTELLIGENCE</div>
  <h2>Market Insights</h2>
@@ -216,66 +183,46 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
  <p class="notice">Research themes only. This section is not connected to live market news.</p>
 </section>
 
-<!-- INVESTMENT PLANNING -->
 <section class="section" id="calculator">
  <div class="eyebrow">INVESTMENT PLANNING</div>
  <h2>DCA & Top-Up Calculator</h2>
- <p class="sub">Choose a fund. Load its saved NAV. Enter your investment amount.</p>
-
+ <p class="sub">Choose a fund. Load its latest NAV. Enter your investment amount.</p>
  <div class="calc-columns">
   <div class="panel">
    <h3>01 · Select Investment Fund</h3>
    <label>Kenanga / Nomura fund</label>
    <select id="dcaFund" onchange="selectDcaFund()"></select>
-
    <label>Current NAV (RM)</label>
-   <input type="number" id="currentNav" min="0" step="any" placeholder="NAV will load from NAV Manager">
-
-   <p class="notice" id="navSource">Select a fund to load its latest saved NAV.</p>
-
+   <input type="number" id="currentNav" min="0" step="any" placeholder="NAV will load automatically">
+   <p class="notice" id="navSource">Select a fund to load its latest NAV.</p>
    <hr>
    <h3>02 · Existing Investment</h3>
    <label>Existing units</label>
    <input type="number" id="oldUnits" value="25000" min="0" step="any">
-
    <label>Existing average cost NAV (RM)</label>
    <input type="number" id="oldCost" value="1.20" min="0" step="any">
-
    <h3>03 · Additional Top-Up</h3>
    <label>Top-up amount (RM)</label>
    <input type="number" id="topup" value="5000" min="0" step="any">
-
    <label>Purchase NAV (RM)</label>
    <input type="number" id="buyNav" min="0" step="any" placeholder="Defaults to current NAV">
-
    <button onclick="calculate()">Calculate Investment</button>
   </div>
-
   <div class="panel">
    <h3>04 · DCA Projection</h3>
    <label>Monthly DCA amount (RM)</label>
    <input type="number" id="monthlyDca" value="500" min="0" step="any">
-
    <label>Investment duration (months)</label>
    <input type="number" id="dcaMonths" value="12" min="1" step="1">
-
    <label>Assumed average purchase NAV (RM)</label>
    <input type="number" id="dcaNav" min="0" step="any" placeholder="Defaults to current NAV">
-
    <div class="resultgrid">
-    <div class="result">
-     <small>Total DCA contribution</small>
-     <strong id="dcaTotal">RM0.00</strong>
-    </div>
-    <div class="result">
-     <small>Estimated DCA units</small>
-     <strong id="dcaUnits">0.0000</strong>
-    </div>
+    <div class="result"><small>Total DCA contribution</small><strong id="dcaTotal">RM0.00</strong></div>
+    <div class="result"><small>Estimated DCA units</small><strong id="dcaUnits">0.0000</strong></div>
    </div>
    <p class="notice">Projection assumes the same average purchase NAV throughout the selected period. Actual NAV will fluctuate.</p>
   </div>
  </div>
-
  <div class="panel" style="margin-top:18px">
   <h3>05 · Before & After Top-Up Comparison</h3>
   <div class="resultgrid">
@@ -293,31 +240,25 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
  </div>
 </section>
 
-<!-- NAV MANAGER -->
 <section class="section" id="navmanager">
  <div class="eyebrow">DATA MANAGEMENT</div>
  <h2>NAV Manager</h2>
- <p class="sub">Update the latest NAV and build your own historical fund database.</p>
-
+ <p class="sub">View automatic NAV data and add your own historical records.</p>
  <div class="panel">
   <h3>Update NAV / Add Historical Record</h3>
   <label>Select fund</label>
   <select id="updateFund"></select>
-
   <label>NAV date</label>
   <input type="date" id="navDate">
-
   <label>NAV value (RM)</label>
   <input type="number" id="navValue" min="0" step="any" placeholder="Enter official NAV">
-
   <button onclick="saveNav()">Save NAV Record</button>
-  <p class="notice">Saving a record updates the fund's latest NAV when the date is the newest. Older dates are retained for historical tracking.</p>
+  <p class="notice">Manual records are stored in this browser. Automatic NAV records are retrieved from GitHub.</p>
  </div>
-
  <div class="panel" style="margin-top:18px">
   <div class="sectionhead">
    <h3>Fund NAV Database</h3>
-   <button class="secondary" onclick="renderNavDatabase()">Refresh</button>
+   <button class="secondary" onclick="refreshDashboard()">Refresh Data</button>
   </div>
   <div class="tablewrap">
    <table>
@@ -325,12 +266,11 @@ footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
     <tbody id="navDatabase"></tbody>
    </table>
   </div>
-  <p class="notice">Data is saved in this browser using local storage. Clearing browser data or changing device/browser may remove or separate these records. Export your records regularly if you need a backup.</p>
+  <p class="notice">Automatic data comes from the GitHub NAV database. Manual records are saved locally in this browser. Clearing browser data or changing devices may remove or separate manual records.</p>
  </div>
 </section>
 
 </main>
-
 <footer>MOK. Investment Intelligence · For illustration and educational purposes only.</footer>
 
 <script>
@@ -342,7 +282,7 @@ const funds = [
  {id:"growthopp",name:"Kenanga Shariah Growth Opportunities Fund",group:"EPF Shariah Watchlist"},
  {id:"growth",name:"Kenanga Shariah Growth Fund",group:"EPF Shariah Watchlist"},
  {id:"cash",name:"Kenanga Islamic Cash Fund",group:"Cash Fund"},
- {id:"global",name:"Kenanga Islamic Global Fund",group:"Global Shariah"},
+ {id:"global",name:"Kenanga Global Islamic Fund",group:"Global Shariah"},
  {id:"asia",name:"Kenanga Islamic Asia Pacific (ex Japan) Total Return Fund",group:"Global Shariah"},
  {id:"nomura",name:"Nomura Global Shariah Semiconductor Equity Fund (MYR)",group:"Global Shariah"}
 ];
@@ -353,33 +293,104 @@ const colors = [
 ];
 
 const STORAGE_KEY = "mokInvestmentV4Data";
+const NAV_URL = "./nav-data.json";
 
 function loadDB(){
  try{
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  return saved && typeof saved === "object" ? saved : {};
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+  return saved && typeof saved==="object" && !Array.isArray(saved) ? saved : {};
  }catch(e){return {};}
 }
-let db = loadDB();
+
+let db=loadDB();
+let remoteDB={};
+let remoteMeta={status:"LOADING",updatedAt:null,source:null,errors:[]};
 
 function saveDB(){
  localStorage.setItem(STORAGE_KEY,JSON.stringify(db));
 }
 
 function getRecords(id){
- if(!Array.isArray(db[id])) db[id]=[];
- return db[id].slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const local=Array.isArray(db[id])?db[id]:[];
+ const remote=Array.isArray(remoteDB[id])?remoteDB[id]:[];
+ const merged=new Map();
+
+ // Add manual records first.
+ local.forEach(r=>{
+  if(r && r.date && Number(r.nav)>0){
+   merged.set(r.date,{date:r.date,nav:Number(r.nav),recordSource:"Manual"});
+  }
+ });
+
+ // Official automatic record takes priority for matching dates.
+ remote.forEach(r=>{
+  if(r && r.date && Number(r.nav)>0){
+   merged.set(r.date,{date:r.date,nav:Number(r.nav),recordSource:"Automatic"});
+  }
+ });
+
+ return [...merged.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
 
 function latestRecord(id){
  const records=getRecords(id);
- return records.length ? records[records.length-1] : null;
+ return records.length?records[records.length-1]:null;
+}
+
+async function loadRemoteNAV(){
+ try{
+  const response=await fetch(NAV_URL+"?t="+Date.now(),{cache:"no-store"});
+  if(!response.ok) throw new Error("HTTP "+response.status);
+
+  const payload=await response.json();
+  if(!payload || !payload.funds || typeof payload.funds!=="object"){
+   throw new Error("Invalid NAV database format");
+  }
+
+  remoteDB={};
+  funds.forEach(f=>{
+   const item=payload.funds[f.id];
+   if(!item) return;
+
+   let history=Array.isArray(item.history)?item.history:[];
+   if(item.date && Number(item.nav)>0){
+    history=[...history,{date:item.date,nav:Number(item.nav)}];
+   }
+
+   const unique=new Map();
+   history.forEach(r=>{
+    if(r && r.date && Number(r.nav)>0){
+     unique.set(r.date,{date:r.date,nav:Number(r.nav)});
+    }
+   });
+
+   remoteDB[f.id]=[...unique.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  });
+
+  remoteMeta={
+   status:payload.status||"AUTO",
+   updatedAt:payload.updatedAt||null,
+   source:payload.source||null,
+   errors:Array.isArray(payload.errors)?payload.errors:[]
+  };
+
+ }catch(error){
+  console.error("NAV database connection failed:",error);
+  remoteMeta={status:"OFFLINE",updatedAt:null,source:null,errors:[error.message]};
+ }
 }
 
 function money(value){
  return "RM"+Number(value).toLocaleString("en-MY",{
   minimumFractionDigits:2,maximumFractionDigits:2
  });
+}
+
+function formatUpdateTime(value){
+ if(!value) return "Update time unavailable";
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime())) return value;
+ return d.toLocaleString("en-MY",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kuala_Lumpur"})+" MYT";
 }
 
 function populateFundSelects(){
@@ -395,20 +406,22 @@ function renderFunds(){
  const grid=document.getElementById("fundGrid");
  grid.innerHTML="";
 
- funds.filter(f=>f.name.toLowerCase().includes(query) || f.group.toLowerCase().includes(query))
+ funds.filter(f=>f.name.toLowerCase().includes(query)||f.group.toLowerCase().includes(query))
  .forEach(f=>{
   const latest=latestRecord(f.id);
   const count=getRecords(f.id).length;
   const div=document.createElement("div");
   div.className="fund";
+  const source=latest?latest.recordSource:"No data";
   div.innerHTML=
    '<span class="pill">'+f.group+'</span>'+
    '<h3>'+f.name+'</h3>'+
-   '<div class="price">'+(latest ? Number(latest.nav).toFixed(4) : "—")+'</div>'+
-   '<span class="muted">'+(latest ? "Updated "+latest.date : "NAV not entered")+'</span>'+
-   '<p class="notice">'+count+' historical record(s)</p>';
+   '<div class="price">'+(latest?Number(latest.nav).toFixed(4):"—")+'</div>'+
+   '<span class="muted">'+(latest?"NAV date: "+latest.date:"NAV not available")+'</span>'+
+   '<p class="notice">'+count+' historical record(s) · '+source+'</p>';
   grid.appendChild(div);
  });
+
  if(!grid.children.length) grid.innerHTML='<div class="empty">No matching fund found.</div>';
 }
 
@@ -424,13 +437,14 @@ function selectDcaFund(){
   navInput.value=Number(latest.nav);
   buyInput.value=Number(latest.nav);
   dcaInput.value=Number(latest.nav);
-  source.textContent="Loaded saved NAV: RM"+Number(latest.nav).toFixed(4)+" · "+latest.date;
+  source.textContent="Loaded "+latest.recordSource+" NAV: RM"+Number(latest.nav).toFixed(4)+" · "+latest.date;
  }else{
   navInput.value="";
   buyInput.value="";
   dcaInput.value="";
-  source.textContent="No NAV saved for this fund yet. Enter its official NAV in NAV Manager first.";
+  source.textContent="No NAV available for this fund yet. Add a record in NAV Manager.";
  }
+ calculate();
 }
 
 function saveNav(){
@@ -438,38 +452,38 @@ function saveNav(){
  const date=document.getElementById("navDate").value;
  const nav=Number(document.getElementById("navValue").value);
 
- if(!date || !Number.isFinite(nav) || nav<=0){
+ if(!date||!Number.isFinite(nav)||nav<=0){
   alert("Please enter a valid NAV date and NAV value above zero.");
   return;
  }
 
  if(!Array.isArray(db[id])) db[id]=[];
  const existing=db[id].findIndex(r=>r.date===date);
- if(existing>=0){
-  db[id][existing].nav=nav;
- }else{
-  db[id].push({date:date,nav:nav});
- }
+
+ if(existing>=0) db[id][existing].nav=nav;
+ else db[id].push({date:date,nav:nav});
+
  db[id].sort((a,b)=>a.date.localeCompare(b.date));
  saveDB();
 
  document.getElementById("navValue").value="";
  renderAll();
  selectDcaFund();
- alert("NAV record saved successfully.");
+ alert("Manual NAV record saved successfully.");
 }
 
 function renderNavDatabase(){
  const body=document.getElementById("navDatabase");
  body.innerHTML="";
+
  funds.forEach(f=>{
   const records=getRecords(f.id);
   const latest=latestRecord(f.id);
   const row=document.createElement("tr");
   row.innerHTML=
    '<td>'+f.name+'</td>'+
-   '<td>'+(latest ? Number(latest.nav).toFixed(4) : "—")+'</td>'+
-   '<td>'+(latest ? latest.date : "Not updated")+'</td>'+
+   '<td>'+(latest?Number(latest.nav).toFixed(4):"—")+'</td>'+
+   '<td>'+(latest?latest.date:"Not updated")+'</td>'+
    '<td>'+records.length+'</td>';
   body.appendChild(row);
  });
@@ -480,10 +494,12 @@ function renderHistory(){
  const records=getRecords(id);
  const body=document.getElementById("historyRows");
  body.innerHTML="";
+
  if(!records.length){
   body.innerHTML='<tr><td colspan="3">No NAV history recorded yet.</td></tr>';
   return;
  }
+
  records.forEach((r,i)=>{
   let change="—";
   if(i>0){
@@ -513,10 +529,10 @@ function calculate(){
 
  const vals=[oldUnits,oldCost,currentNav,topup,buyNav,dcaNav,monthlyDca,months];
 
- if(!vals.every(Number.isFinite) || oldUnits<0 || oldCost<=0 ||
- currentNav<=0 || topup<0 || buyNav<=0 || dcaNav<=0 ||
- monthlyDca<0 || months<1 || !Number.isInteger(months)){
-  alert("Please check all inputs. NAV and average cost must be above zero.");
+ if(!vals.every(Number.isFinite)||oldUnits<0||oldCost<=0||
+ currentNav<=0||topup<0||buyNav<=0||dcaNav<=0||
+ monthlyDca<0||months<1||!Number.isInteger(months)){
+  document.getElementById("calcNote").textContent="Enter valid investment details and a current NAV above zero to calculate.";
   return;
  }
 
@@ -575,10 +591,7 @@ function drawPerformanceChart(){
   return {
    name:f.name,
    color:colors[index%colors.length],
-   points:records.map(r=>({
-    date:r.date,
-    value:Number(r.nav)/first*100
-   }))
+   points:records.map(r=>({date:r.date,value:Number(r.nav)/first*100}))
   };
  }).filter(Boolean);
 
@@ -589,7 +602,7 @@ function drawPerformanceChart(){
   ctx.fillStyle="#858b95";
   ctx.font="18px Arial";
   ctx.textAlign="center";
-  ctx.fillText("Add at least two NAV records per fund to display the graph.",width/2,height/2);
+  ctx.fillText("Waiting for more NAV history to build the graph.",width/2,height/2);
   return;
  }
 
@@ -622,7 +635,7 @@ function drawPerformanceChart(){
  const dates=[...new Set(all.map(p=>p.date))].sort();
  dates.forEach((date,i)=>{
   const x=left+(dates.length===1?0:i/(dates.length-1))*plotW;
-  if(i===0 || i===dates.length-1 || (dates.length>5 && i%Math.ceil(dates.length/5)===0)){
+  if(i===0||i===dates.length-1||(dates.length>5&&i%Math.ceil(dates.length/5)===0)){
    ctx.textAlign="center";
    ctx.fillText(date,x,height-15);
   }
@@ -638,6 +651,7 @@ function drawPerformanceChart(){
    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
   });
   ctx.stroke();
+
   s.points.forEach(p=>{
    const x=left+(dates.length===1?0:dates.indexOf(p.date)/(dates.length-1))*plotW;
    const y=top+plotH-((p.value-low)/(high-low))*plotH;
@@ -645,6 +659,30 @@ function drawPerformanceChart(){
    ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill();
   });
  });
+}
+
+function updateDataStatus(){
+ const count=funds.filter(f=>latestRecord(f.id)).length;
+ const status=document.getElementById("dataStatus");
+ const note=document.getElementById("dataStatusNote");
+
+ if(remoteMeta.status==="AUTO"){
+  status.textContent="AUTO";
+  status.className="green";
+  note.textContent=count+"/10 funds · Updated "+formatUpdateTime(remoteMeta.updatedAt);
+ }else if(remoteMeta.status==="PARTIAL"){
+  status.textContent="PARTIAL";
+  status.className="red";
+  note.textContent=count+"/10 funds · Some NAV data unavailable";
+ }else if(count>0){
+  status.textContent="MANUAL";
+  status.className="";
+  note.textContent=count+"/10 funds · GitHub data unavailable";
+ }else{
+  status.textContent="OFFLINE";
+  status.className="red";
+  note.textContent="Unable to connect to NAV database";
+ }
 }
 
 function renderAll(){
@@ -655,17 +693,21 @@ function renderAll(){
  updateDataStatus();
 }
 
-function updateDataStatus(){
- const count=funds.filter(f=>latestRecord(f.id)).length;
- document.getElementById("dataStatus").textContent=count ? count+"/10" : "MANUAL";
-}
-
-function init(){
- populateFundSelects();
- document.getElementById("navDate").value=new Date().toISOString().slice(0,10);
+async function refreshDashboard(){
+ const buttonText="Refresh Data";
+ await loadRemoteNAV();
  renderAll();
  selectDcaFund();
- calculate();
+}
+
+async function init(){
+ populateFundSelects();
+ document.getElementById("navDate").value=new Date().toISOString().slice(0,10);
+
+ await loadRemoteNAV();
+
+ renderAll();
+ selectDcaFund();
 }
 
 window.addEventListener("resize",drawPerformanceChart);
