@@ -4,7 +4,7 @@ name: Kenanga NAV Auto Update
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 2 * * 1-5"
+    - cron: "0 11 * * 1-5"
 
 permissions:
   contents: write
@@ -22,29 +22,216 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Update NAV data
-        run: |
-          python - <<'PY'
-          import json
-          from datetime import datetime, timezone
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
 
-          data = {
-              "status": "MANUAL",
-              "message": "Official NAV data source connection is not configured yet.",
-              "lastUpdated": datetime.now(timezone.utc).isoformat(),
-              "funds": []
+      - name: Fetch official NAV data
+        run: |
+          cat > update_nav.py <<'PY'
+          import json
+          import re
+          import requests
+          from bs4 import BeautifulSoup
+          from datetime import datetime
+          from pathlib import Path
+
+          HEADERS = {
+              "User-Agent": "Mozilla/5.0 (compatible; MOK-NAV-Tracker/1.0)"
           }
 
-          with open("nav-data.json", "w") as f:
-              json.dump(data, f, indent=2)
+          KENANGA_URL = "https://www.kenangainvestors.com.my/fund-list"
+          NOMURA_URL = "https://www.kenanga.com.my/ms/platform-dalam-talian/kenwealth/pricing-rates/unit-trusts/page/34/"
 
-          print("NAV status file created.")
+          FUNDS = {
+              "asnita": ("Kenanga ASnitaBOND Fund", "kenanga"),
+              "balanced": ("Kenanga Islamic Balanced Fund", "kenanga"),
+              "money": ("Kenanga Islamic Money Market Fund", "kenanga"),
+              "extra": ("Kenanga SyariahEXTRA Fund", "kenanga"),
+              "growthopp": ("Kenanga Shariah Growth Opportunities Fund", "kenanga"),
+              "growth": ("Kenanga Syariah Growth Fund", "kenanga"),
+              "cash": ("Kenanga Islamic Cash Fund", "kenanga"),
+              "global": ("Kenanga Global Islamic Fund", "kenanga"),
+              "asia": ("Kenanga Islamic Asia Pacific (ex Japan) Total Return Fund", "kenanga"),
+              "nomura": ("Nomura Global Shariah Semiconductor Equity Fund - MYR", "nomura")
+          }
+
+          ALIASES = {
+              "growthopp": ["Kenanga Shariah Growth Opportunities Fund"],
+              "growth": ["Kenanga Syariah Growth Fund"],
+              "nomura": [
+                  "NOMURA GLOBAL SHARIAH SEMICONDUCTOR EQUITY FUND - MYR"
+              ]
+          }
+
+          def normalize(value):
+              value = value.upper()
+              value = re.sub(r"[*^]+", "", value)
+              return re.sub(r"[^A-Z0-9]", "", value)
+
+          def parse_date(value):
+              value = value.strip()
+              for fmt in ("%d %b %Y", "%d/%m/%Y", "%d-%m-%Y"):
+                  try:
+                      return datetime.strptime(value, fmt).date().isoformat()
+                  except ValueError:
+                      pass
+              return None
+
+          def get_rows(url):
+              response = requests.get(url, headers=HEADERS, timeout=40)
+              response.raise_for_status()
+              soup = BeautifulSoup(response.text, "html.parser")
+              rows = []
+
+              for tr in soup.find_all("tr"):
+                  cells = [
+                      cell.get_text(" ", strip=True)
+                      for cell in tr.find_all(["td", "th"])
+                  ]
+                  if cells:
+                      rows.append(cells)
+
+              if not rows:
+                  raise RuntimeError("No table rows found at " + url)
+
+              return rows
+
+          def find_fund(rows, fund_id, source_type):
+              name = FUNDS[fund_id][0]
+              aliases = ALIASES.get(fund_id, [name])
+              targets = [normalize(x) for x in aliases]
+
+              for cells in rows:
+                  joined = normalize(" ".join(cells))
+
+                  if not any(target in joined for target in targets):
+                      continue
+
+                  date_index = None
+                  nav_date = None
+
+                  for i, cell in enumerate(cells):
+                      match = re.search(
+                          r"\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b|\b\d{2}/\d{2}/\d{4}\b|\b\d{2}-\d{2}-\d{4}\b",
+                          cell
+                      )
+                      if match:
+                          nav_date = parse_date(match.group(0))
+                          date_index = i
+                          break
+
+                  if nav_date is None:
+                      continue
+
+                  nav_index = date_index + 1 if source_type == "kenanga" else date_index - 1
+
+                  if nav_index < 0 or nav_index >= len(cells):
+                      continue
+
+                  match = re.search(r"\d+\.\d+", cells[nav_index])
+
+                  if not match:
+                      continue
+
+                  nav = float(match.group(0))
+
+                  if nav <= 0:
+                      continue
+
+                  return {
+                      "name": name,
+                      "nav": nav,
+                      "date": nav_date,
+                      "source": KENANGA_URL if source_type == "kenanga" else NOMURA_URL
+                  }
+
+              raise RuntimeError("NAV not found for " + name)
+
+          print("Reading Kenanga official fund list...")
+          kenanga_rows = get_rows(KENANGA_URL)
+
+          print("Reading Nomura MYR pricing...")
+          nomura_rows = get_rows(NOMURA_URL)
+
+          output_path = Path("nav-data.json")
+
+          if output_path.exists():
+              try:
+                  old_data = json.loads(output_path.read_text())
+              except Exception:
+                  old_data = {}
+          else:
+              old_data = {}
+
+          old_funds = old_data.get("funds", {})
+          new_funds = {}
+          errors = []
+
+          for fund_id, (name, source_type) in FUNDS.items():
+              try:
+                  rows = nomura_rows if source_type == "nomura" else kenanga_rows
+                  current = find_fund(rows, fund_id, source_type)
+
+                  previous = old_funds.get(fund_id, {})
+                  history = previous.get("history", [])
+
+                  history = [
+                      item for item in history
+                      if item.get("date") != current["date"]
+                  ]
+
+                  history.append({
+                      "date": current["date"],
+                      "nav": current["nav"]
+                  })
+
+                  history.sort(key=lambda item: item["date"])
+
+                  new_funds[fund_id] = {
+                      **current,
+                      "history": history
+                  }
+
+                  print(
+                      "UPDATED:",
+                      name,
+                      current["nav"],
+                      current["date"]
+                  )
+
+              except Exception as error:
+                  errors.append(f"{name}: {error}")
+                  print("ERROR:", name, error)
+
+                  if fund_id in old_funds:
+                      new_funds[fund_id] = old_funds[fund_id]
+
+          if errors:
+              raise RuntimeError(
+                  "Some NAV records could not be verified:\n" +
+                  "\n".join(errors)
+              )
+
+          data = {
+              "status": "AUTO",
+              "updatedAt": datetime.utcnow().isoformat() + "Z",
+              "source": "Official Kenanga pricing pages",
+              "funds": new_funds
+          }
+
+          output_path.write_text(
+              json.dumps(data, indent=2, ensure_ascii=False)
+          )
+
+          print("NAV database successfully updated.")
           PY
+
+          python update_nav.py
 
       - name: Commit NAV data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nav-data.json
-          git diff --cached --quiet || git commit -m "Update NAV data status"
+          git diff --cached --quiet || git commit -m "Update official NAV data"
           git push
