@@ -1,114 +1,150 @@
 {
   "status": "AUTO",
-  "updatedAt": "2026-12-02T04:55:21.649018+00:00",
+  "updatedAt": "2026-12-02T12:55:31.073335+00:00",
   "source": "Official Kenanga pricing pages",
   "errors": [],
   "funds": {
     "asnita": {
       "name": "Kenanga ASnitaBOND Fund",
-      "nav": 0.684,
-      "date": "2026-12-01",
+      "nav": 0.6837,
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
           "nav": 0.684
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 0.6837
         }
       ]
     },
     "balanced": {
       "name": "Kenanga Islamic Balanced Fund",
-      "nav": 0.4442,
-      "date": "2026-12-01",
+      "nav": 0.4471,
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
           "nav": 0.4442
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 0.4471
         }
       ]
     },
     "money": {
       "name": "Kenanga Islamic Money Market Fund",
-      "nav": 0.5355,
-      "date": "2026-12-01",
+      "nav": 0.5356,
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
           "nav": 0.5355
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 0.5356
         }
       ]
     },
     "extra": {
       "name": "Kenanga SyariahEXTRA Fund",
-      "nav": 0.3963,
-      "date": "2026-12-01",
+      "nav": 0.3981,
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
           "nav": 0.3963
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 0.3981
         }
       ]
     },
     "growthopp": {
       "name": "Kenanga Shariah Growth Opportunities Fund",
-      "nav": 1.4376,
-      "date": "2026-12-01",
+      "nav": 1.4504,
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
           "nav": 1.4376
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 1.4504
         }
       ]
     },
     "growth": {
       "name": "Kenanga Syariah Growth Fund",
-      "nav": 1.2839,
-      "date": "2026-12-01",
+      "nav": 1.2956,
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
           "nav": 1.2839
+        },
+        {
+          "date": "2026-12-02",
+          "nav": 1.2956
         }
       ]
     },
     "cash": {
       "name": "Kenanga Islamic Cash Fund",
       "nav": 1.0601,
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-12-01",
+          "nav": 1.0601
+        },
+        {
+          "date": "2026-12-02",
           "nav": 1.0601
         }
       ]
     },
     "global": {
       "name": "Kenanga Global Islamic Fund",
-      "nav": 0.704,
-      "date": "2026-11-30",
+      "nav": 0.7112,
+      "date": "2026-12-01",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-11-30",
           "nav": 0.704
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 0.7112
         }
       ]
     },
     "asia": {
       "name": "Kenanga Islamic Asia Pacific (ex Japan) Total Return Fund",
-      "nav": 1.4298,
-      "date": "2026-11-30",
+      "nav": 1.4404,
+      "date": "2026-12-01",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
           "date": "2026-11-30",
           "nav": 1.4298
+        },
+        {
+          "date": "2026-12-01",
+          "nav": 1.4404
         }
       ]
     },
