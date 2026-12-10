@@ -1,6 +1,6 @@
 {
   "status": "AUTO",
-  "updatedAt": "2026-12-09T12:24:59.838746+00:00",
+  "updatedAt": "2026-12-10T12:26:46.661708+00:00",
   "source": "Official Kenanga pricing pages",
   "errors": [],
   "funds": {
@@ -258,8 +258,8 @@
     },
     "global": {
       "name": "Kenanga Global Islamic Fund",
-      "nav": 0.6967,
-      "date": "2026-12-08",
+      "nav": 0.6932,
+      "date": "2026-12-09",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -289,13 +289,17 @@
         {
           "date": "2026-12-08",
           "nav": 0.6967
+        },
+        {
+          "date": "2026-12-09",
+          "nav": 0.6932
         }
       ]
     },
     "asia": {
       "name": "Kenanga Islamic Asia Pacific (ex Japan) Total Return Fund",
-      "nav": 1.4043,
-      "date": "2026-12-08",
+      "nav": 1.3854,
+      "date": "2026-12-09",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -325,13 +329,17 @@
         {
           "date": "2026-12-08",
           "nav": 1.4043
+        },
+        {
+          "date": "2026-12-09",
+          "nav": 1.3854
         }
       ]
     },
     "nomura": {
       "name": "Nomura Global Shariah Semiconductor Equity Fund - MYR",
-      "nav": 1.0161,
-      "date": "2026-12-07",
+      "nav": 1.012,
+      "date": "2026-12-08",
       "source": "https://www.kenanga.com.my/ms/platform-dalam-talian/kenwealth/pricing-rates/unit-trusts/page/34/",
       "history": [
         {
@@ -345,6 +353,10 @@
         {
           "date": "2026-12-07",
           "nav": 1.0161
+        },
+        {
+          "date": "2026-12-08",
+          "nav": 1.012
         }
       ]
     }
