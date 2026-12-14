@@ -1,13 +1,13 @@
 {
   "status": "AUTO",
-  "updatedAt": "2026-12-11T12:15:02.322762+00:00",
+  "updatedAt": "2026-12-14T12:28:52.278758+00:00",
   "source": "Official Kenanga pricing pages",
   "errors": [],
   "funds": {
     "asnita": {
       "name": "Kenanga ASnitaBOND Fund",
-      "nav": 0.6842,
-      "date": "2026-12-11",
+      "nav": 0.6843,
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -41,13 +41,17 @@
         {
           "date": "2026-12-11",
           "nav": 0.6842
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 0.6843
         }
       ]
     },
     "balanced": {
       "name": "Kenanga Islamic Balanced Fund",
-      "nav": 0.4355,
-      "date": "2026-12-11",
+      "nav": 0.4362,
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -81,13 +85,17 @@
         {
           "date": "2026-12-11",
           "nav": 0.4355
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 0.4362
         }
       ]
     },
     "money": {
       "name": "Kenanga Islamic Money Market Fund",
-      "nav": 0.536,
-      "date": "2026-12-11",
+      "nav": 0.5361,
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -121,13 +129,17 @@
         {
           "date": "2026-12-11",
           "nav": 0.536
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 0.5361
         }
       ]
     },
     "extra": {
       "name": "Kenanga SyariahEXTRA Fund",
-      "nav": 0.3887,
-      "date": "2026-12-11",
+      "nav": 0.389,
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -161,13 +173,17 @@
         {
           "date": "2026-12-11",
           "nav": 0.3887
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 0.389
         }
       ]
     },
     "growthopp": {
       "name": "Kenanga Shariah Growth Opportunities Fund",
-      "nav": 1.3941,
-      "date": "2026-12-11",
+      "nav": 1.3958,
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -201,13 +217,17 @@
         {
           "date": "2026-12-11",
           "nav": 1.3941
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 1.3958
         }
       ]
     },
     "growth": {
       "name": "Kenanga Syariah Growth Fund",
-      "nav": 1.2429,
-      "date": "2026-12-11",
+      "nav": 1.2456,
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -241,13 +261,17 @@
         {
           "date": "2026-12-11",
           "nav": 1.2429
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 1.2456
         }
       ]
     },
     "cash": {
       "name": "Kenanga Islamic Cash Fund",
       "nav": 1.0601,
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -281,13 +305,17 @@
         {
           "date": "2026-12-11",
           "nav": 1.0601
+        },
+        {
+          "date": "2026-12-14",
+          "nav": 1.0601
         }
       ]
     },
     "global": {
       "name": "Kenanga Global Islamic Fund",
-      "nav": 0.6778,
-      "date": "2026-12-10",
+      "nav": 0.6774,
+      "date": "2026-12-11",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -325,13 +353,17 @@
         {
           "date": "2026-12-10",
           "nav": 0.6778
+        },
+        {
+          "date": "2026-12-11",
+          "nav": 0.6774
         }
       ]
     },
     "asia": {
       "name": "Kenanga Islamic Asia Pacific (ex Japan) Total Return Fund",
-      "nav": 1.399,
-      "date": "2026-12-10",
+      "nav": 1.356,
+      "date": "2026-12-11",
       "source": "https://www.kenangainvestors.com.my/fund-list",
       "history": [
         {
@@ -369,6 +401,10 @@
         {
           "date": "2026-12-10",
           "nav": 1.399
+        },
+        {
+          "date": "2026-12-11",
+          "nav": 1.356
         }
       ]
     },
